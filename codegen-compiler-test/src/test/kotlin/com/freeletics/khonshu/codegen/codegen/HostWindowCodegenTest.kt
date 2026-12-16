@@ -95,25 +95,25 @@ internal class HostWindowCodegenTest {
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
             import com.test.parent.TestParentScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -122,19 +122,6 @@ internal class HostWindowCodegenTest {
 
               @ForScope(TestScreen::class)
               public val savedStateHandle: SavedStateHandle
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(TestParentScope::class)
               @GraphExtension.Factory
@@ -284,25 +271,25 @@ internal class HostWindowCodegenTest {
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
             import dev.zacsweers.metro.AppScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -311,19 +298,6 @@ internal class HostWindowCodegenTest {
 
               @ForScope(TestScreen::class)
               public val savedStateHandle: SavedStateHandle
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(AppScope::class)
               @GraphExtension.Factory
@@ -498,13 +472,13 @@ internal class HostWindowCodegenTest {
             import com.test.other.TestClass2
             import com.test.parent.TestParentScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.Int
             import kotlin.OptIn
             import kotlin.String
@@ -514,12 +488,12 @@ internal class HostWindowCodegenTest {
             import kotlin.reflect.KClass
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTest2Graph : AutoCloseable {
+            public interface KhonshuTest2Graph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -536,19 +510,6 @@ internal class HostWindowCodegenTest {
               public val testSet: Set<String>
 
               public val testMap: Map<String, Int>
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(TestParentScope::class)
               @GraphExtension.Factory
@@ -705,24 +666,24 @@ internal class HostWindowCodegenTest {
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
             import com.test.parent.TestParentScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -731,19 +692,6 @@ internal class HostWindowCodegenTest {
 
               @ForScope(TestScreen::class)
               public val savedStateHandle: SavedStateHandle
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(TestParentScope::class)
               @GraphExtension.Factory
@@ -888,25 +836,25 @@ internal class HostWindowCodegenTest {
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
             import com.test.parent.TestParentScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -915,19 +863,6 @@ internal class HostWindowCodegenTest {
 
               @ForScope(TestScreen::class)
               public val savedStateHandle: SavedStateHandle
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(TestParentScope::class)
               @GraphExtension.Factory
@@ -1077,25 +1012,25 @@ internal class HostWindowCodegenTest {
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
             import com.test.parent.TestParentScope
             import dev.zacsweers.metro.BindingContainer
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class)
             @GraphExtension(
               scope = TestScreen::class,
               additionalScopes = [ActivityScope::class],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               public val hostNavigator: HostNavigator
@@ -1104,19 +1039,6 @@ internal class HostWindowCodegenTest {
 
               @ForScope(TestScreen::class)
               public val savedStateHandle: SavedStateHandle
-
-              @ForScope(TestScreen::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestScreen::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @ContributesTo(TestParentScope::class)
               @GraphExtension.Factory
