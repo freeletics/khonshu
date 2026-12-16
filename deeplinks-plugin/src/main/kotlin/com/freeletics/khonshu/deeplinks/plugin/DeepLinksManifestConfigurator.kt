@@ -85,11 +85,17 @@ private class IntentFilterBuilder(
 
     @OptIn(InternalNavigationTestingApi::class)
     fun appendData(scheme: String, host: String, pattern: PatternDefinition) {
-        val pathPattern = DeepLinkHandler.Pattern(pattern.value).replacePlaceholders { ".*" }
+        val path = DeepLinkHandler.Pattern(pattern.value.removeSuffix("/"))
+            .replacePlaceholders { "[^/]+" }
+        val advancedPathPattern = if (path.isEmpty()) {
+            "/{0,1}"
+        } else {
+            "/$path/{0,1}"
+        }
         builder.appendLine("$indentation    <data")
         builder.appendLine("$indentation        android:scheme=\"${scheme}\"")
         builder.appendLine("$indentation        android:host=\"${host}\"")
-        builder.appendLine("$indentation        android:pathPattern=\"/${pathPattern}\"")
+        builder.appendLine("$indentation        android:pathAdvancedPattern=\"${advancedPathPattern}\"")
         builder.appendLine("$indentation        />")
     }
 

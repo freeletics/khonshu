@@ -39,11 +39,10 @@ private fun DeepLinkHandler.findMatchingPattern(
     // find the pattern that matches uriString
     return patterns.find { pattern ->
         // replace all {name} placeholders in the pattern with a regex placeholder
-        val regexPattern = pattern.replacePlaceholders()
-        // when the pattern is not empty check for it, otherwise check for the prefixes with
-        // an optional trailing slash, query parameters are allowed in both cases
+        val regexPattern = pattern.replacePlaceholders().removeSuffix("/")
+        // The path's final slash is optional, and query parameters are allowed in both cases.
         val regex = if (regexPattern.isNotBlank()) {
-            "^$regexPrefix/$regexPattern$QUERY_PARAMETER_REGEX".toRegex()
+            "^$regexPrefix/$regexPattern/?$QUERY_PARAMETER_REGEX".toRegex()
         } else {
             "^$regexPrefix/?$QUERY_PARAMETER_REGEX".toRegex()
         }
