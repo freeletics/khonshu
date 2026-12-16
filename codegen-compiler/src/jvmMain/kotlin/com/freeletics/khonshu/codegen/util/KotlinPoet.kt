@@ -18,7 +18,6 @@ import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.ForScope
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.IntoSet
-import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 
@@ -101,12 +100,6 @@ internal fun contributesTo(scope: ClassName): AnnotationSpec {
 
 internal fun bindingContainer(): AnnotationSpec {
     return AnnotationSpec.builder(BindingContainer::class).build()
-}
-
-internal fun multibinds(allowEmpty: Boolean): AnnotationSpec {
-    return AnnotationSpec.builder(Multibinds::class)
-        .addMember("allowEmpty = %L", allowEmpty)
-        .build()
 }
 
 internal fun provides(): AnnotationSpec {

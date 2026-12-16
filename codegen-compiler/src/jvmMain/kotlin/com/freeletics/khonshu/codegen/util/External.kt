@@ -13,6 +13,8 @@ internal val overlay = ClassName("com.freeletics.khonshu.codegen", "Overlay")
 internal val globalGraphProvider = ClassName("com.freeletics.khonshu.codegen", "GlobalGraphProvider")
 internal val activityScope = ClassName("com.freeletics.khonshu.codegen", "ActivityScope")
 internal val appScope = ClassName("dev.zacsweers.metro", "AppScope")
+internal val closeableGraph = ClassName("dev.zacsweers.metro", "CloseableGraph")
+internal val experimentalMetroApi = ClassName("dev.zacsweers.metro", "ExperimentalMetroApi")
 
 // Codegen Internal API
 internal val asComposeState = MemberName("com.freeletics.khonshu.codegen.internal", "asComposeState")
@@ -74,7 +76,6 @@ internal val stateMachineFactory = ClassName("com.freeletics.flowredux2", "FlowR
 internal val produceStateMachine = MemberName("com.freeletics.flowredux2", "produceStateMachine")
 
 // Kotlin
-internal val autoCloseable = ClassName("kotlin", "AutoCloseable")
 internal val optIn = ClassName("kotlin", "OptIn")
 internal val function1 = ClassName("kotlin", "Function1")
 internal val function2 = ClassName("kotlin", "Function2")

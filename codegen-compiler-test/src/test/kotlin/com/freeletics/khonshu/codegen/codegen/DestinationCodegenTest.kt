@@ -99,44 +99,31 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
@@ -286,44 +273,31 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackEntry
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import dev.zacsweers.metro.AppScope
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
@@ -476,44 +450,31 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestOverlayRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestOverlayRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestOverlayRoute>
-
-              @ForScope(TestOverlayRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestOverlayRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestOverlayRoute::class)
@@ -685,14 +646,14 @@ internal class DestinationCodegenTest {
             import com.test.destination.TestDestinationScope
             import com.test.other.TestClass2
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.Int
             import kotlin.OptIn
             import kotlin.String
@@ -701,12 +662,12 @@ internal class DestinationCodegenTest {
             import kotlin.collections.Set
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTest2Graph : AutoCloseable {
+            public interface KhonshuTest2Graph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestRoute::class)
@@ -721,19 +682,6 @@ internal class DestinationCodegenTest {
               public val testSet: Set<String>
 
               public val testMap: Map<String, Int>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
@@ -887,42 +835,29 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.collections.Set
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
@@ -1064,44 +999,31 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlinx.coroutines.launch
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachine: TestStateMachine
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
@@ -1248,42 +1170,29 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.CloseableGraph
             import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ExperimentalMetroApi
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
             import kotlin.OptIn
             import kotlin.collections.Set
 
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @OptIn(ExperimentalMetroApi::class, InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
-            public interface KhonshuTestGraph : AutoCloseable {
+            public interface KhonshuTestGraph : CloseableGraph {
               public val testStateMachineFactory: TestStateMachineFactory
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
 
               public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
 
               @Provides
               @ForScope(TestRoute::class)
