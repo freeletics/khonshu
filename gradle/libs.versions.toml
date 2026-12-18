@@ -17,7 +17,7 @@ androidx-compose-ui = "1.12.1"
 jetbrains-annotations = "26.1.0"
 jetbrains-compose = "1.12.2"
 
-androidx-activity = "1.13.0"
+androidx-activity = "1.13.1"
 androidx-annotations = "1.11.0"
 androidx-core = "1.19.1"
 androidx-lifecycle = "2.11.0"
