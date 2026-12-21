@@ -3,6 +3,7 @@ package com.freeletics.khonshu.codegen
 import com.freeletics.khonshu.codegen.util.activityScope
 import com.freeletics.khonshu.codegen.util.overlayDestination
 import com.freeletics.khonshu.codegen.util.screenDestination
+import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.TypeName
@@ -25,10 +26,16 @@ public sealed interface BaseData {
     public val composableParameter: List<ComposableParameter>
 }
 
-public data class ComposableParameter(
+public data class ComposableParameter @JvmOverloads constructor(
     public val name: String,
     public val typeName: TypeName,
-)
+    public val qualifiers: List<AnnotationSpec> = emptyList(),
+) {
+    @JvmSynthetic
+    public fun copy(name: String = this.name, typeName: TypeName = this.typeName): ComposableParameter {
+        return copy(name, typeName, qualifiers)
+    }
+}
 
 public data class DestinationData(
     override val baseName: String,

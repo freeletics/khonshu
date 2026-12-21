@@ -6,6 +6,7 @@ import com.freeletics.khonshu.codegen.ActivityScope
 import com.freeletics.khonshu.codegen.ComposableParameter
 import com.freeletics.khonshu.codegen.DestinationData
 import com.freeletics.khonshu.codegen.Navigation
+import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.INT
 import com.squareup.kotlinpoet.LambdaTypeName
@@ -17,6 +18,7 @@ import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.asClassName
 import com.test.TestOverlayRoute
 import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Named
 import org.intellij.lang.annotations.Language
 import org.junit.Test
 
@@ -603,17 +605,19 @@ internal class DestinationCodegenTest {
     }
 
     @Test
-    fun `generates code for ComposeScreenData with Composable Dependencies`() {
+    fun `generates code for ComposeScreenData with qualified and unqualified Composable Dependencies`() {
         val withInjectedParameters = data.copy(
             baseName = "Test2",
             composableParameter = listOf(
                 ComposableParameter(
                     name = "testClass",
                     typeName = ClassName("com.test", "TestClass"),
+                    qualifiers = listOf(AnnotationSpec.builder(Named::class).addMember("name = %S", "primary").build()),
                 ),
                 ComposableParameter(
                     name = "jvmTest",
                     typeName = ClassName("com.test.other", "TestClass2"),
+                    qualifiers = listOf(AnnotationSpec.builder(ClassName("com.test", "CustomQualifier")).build()),
                 ),
                 ComposableParameter(
                     name = "testSet",
@@ -636,6 +640,11 @@ internal class DestinationCodegenTest {
             import com.test.destination.TestDestinationScope
             import com.test.other.TestClass2
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.Named
+            import dev.zacsweers.metro.Qualifier
+
+            @Qualifier
+            annotation class CustomQualifier
 
             @NavDestination(
               route = TestRoute::class,
@@ -648,8 +657,8 @@ internal class DestinationCodegenTest {
             public fun Test2(
                 state: TestState,
                 sendAction: (TestAction) -> Unit,
-                testClass: TestClass,
-                jvmTest: TestClass2,
+                @Named("primary") testClass: TestClass,
+                @Suppress("unused") @CustomQualifier jvmTest: TestClass2,
                 testSet: Set<String>,
                 testMap: Map<String, Int>,
             ) {}
@@ -690,6 +699,7 @@ internal class DestinationCodegenTest {
             import dev.zacsweers.metro.GraphExtension
             import dev.zacsweers.metro.IntoSet
             import dev.zacsweers.metro.Multibinds
+            import dev.zacsweers.metro.Named
             import dev.zacsweers.metro.Provides
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
@@ -714,8 +724,10 @@ internal class DestinationCodegenTest {
 
               public val stackEntry: StackEntry<TestRoute>
 
+              @Named(name = "primary")
               public val testClass: TestClass
 
+              @CustomQualifier
               public val jvmTest: TestClass2
 
               public val testSet: Set<String>

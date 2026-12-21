@@ -28,3 +28,8 @@ internal fun ExampleUi(
   // composable logic ...
 }
 ```
+
+To select a specific binding, annotate the injected parameter with a Metro qualifier, for
+example `@Named("primary") exampleClass: ExampleClass`. Khonshu copies the qualifier and its
+arguments to the generated graph property. This also works with custom annotations marked
+with `@Qualifier`.

@@ -97,7 +97,9 @@ internal class GraphGenerator(
         }
 
         properties += data.composableParameter.map {
-            PropertySpec.builder(it.name, it.typeName).build()
+            PropertySpec.builder(it.name, it.typeName)
+                .addAnnotations(it.qualifiers)
+                .build()
         }
 
         properties += PropertySpec.builder(
