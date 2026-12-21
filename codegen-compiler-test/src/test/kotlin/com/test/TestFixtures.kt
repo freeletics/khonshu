@@ -2,7 +2,6 @@ package com.test
 
 import com.freeletics.flowredux2.FlowReduxStateMachineFactory
 import com.freeletics.khonshu.codegen.Overlay
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.statemachine.StateMachine
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,7 +15,7 @@ public class TestRoute : NavRoute
 
 public class TestOverlayRoute : NavRoute, Overlay
 
-public class TestRoot : NavRoot
+public class TestRoot : NavRoute
 
 public class TestStateMachine : FooStateMachine<TestAction, TestState>() {
     override val state: Flow<TestState>

@@ -13,14 +13,13 @@ import androidx.savedstate.SavedState
 import androidx.savedstate.read
 import androidx.savedstate.savedState
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.NavDestination
-import com.freeletics.khonshu.navigation.NavRoot
+import com.freeletics.khonshu.navigation.NavRoute
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.SerializersModuleBuilder
 
 internal fun createMultiStack(
-    startRoot: NavRoot,
+    startRoot: NavRoute,
     destinations: Set<NavDestination<*>>,
     savedStateHandle: SavedStateHandle,
 ): MultiStack {
@@ -35,7 +34,7 @@ internal fun createMultiStack(
 
 @Composable
 internal fun rememberMultiStack(
-    startRoot: NavRoot,
+    startRoot: NavRoute,
     destinations: Set<NavDestination<*>>,
 ): MutableState<MultiStack> {
     return key(startRoot, destinations) {
@@ -59,8 +58,8 @@ internal fun SavedStateConfiguration(destinations: Set<NavDestination<*>>): Save
     }
 }
 
-private fun <T : BaseRoute> SerializersModuleBuilder.addRoute(destination: NavDestination<T>) {
-    polymorphic(BaseRoute::class, destination.id.route, destination.serializer)
+private fun <T : NavRoute> SerializersModuleBuilder.addRoute(destination: NavDestination<T>) {
+    polymorphic(NavRoute::class, destination.id.route, destination.serializer)
 }
 
 @Suppress("DEPRECATION", "UNCHECKED_CAST")

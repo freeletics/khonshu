@@ -25,7 +25,7 @@ public abstract class HostNavigator @InternalNavigationTestingApi constructor() 
     public abstract val snapshot: State<StackSnapshot>
 
     @InternalNavigationTestingApi
-    public abstract val startRoot: NavRoot
+    public abstract val startRoot: NavRoute
 
     /**
      * Allows to group multiple navigation actions and execute them atomically. The state of this [HostNavigator] will
@@ -53,7 +53,7 @@ public abstract class HostNavigator @InternalNavigationTestingApi constructor() 
  */
 @Composable
 public fun rememberHostNavigator(
-    startRoot: NavRoot,
+    startRoot: NavRoute,
     destinations: Set<NavDestination<*>>,
     deepLinkHandlers: Set<DeepLinkHandler> = setOf(),
     deepLinkPrefixes: Set<DeepLinkHandler.Prefix> = setOf(),
@@ -81,7 +81,7 @@ internal val LocalHostNavigator: ProvidableCompositionLocal<HostNavigator> =
 
 @InternalNavigationCodegenApi
 public fun createHostNavigator(
-    startRoot: NavRoot,
+    startRoot: NavRoute,
     destinations: Set<NavDestination<*>>,
     savedStateHandle: SavedStateHandle,
 ): HostNavigator {

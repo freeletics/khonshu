@@ -11,14 +11,14 @@ open annotation class com.freeletics.khonshu.codegen.internal/InternalCodegenApi
 }
 
 open annotation class com.freeletics.khonshu.codegen/NavDestination : kotlin/Annotation { // com.freeletics.khonshu.codegen/NavDestination|null[0]
-    constructor <init>(kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/BaseRoute>, kotlin.reflect/KClass<*> = ..., kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*> = ...) // com.freeletics.khonshu.codegen/NavDestination.<init>|<init>(kotlin.reflect.KClass<out|com.freeletics.khonshu.navigation.BaseRoute>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>){}[0]
+    constructor <init>(kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/NavRoute>, kotlin.reflect/KClass<*> = ..., kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*> = ...) // com.freeletics.khonshu.codegen/NavDestination.<init>|<init>(kotlin.reflect.KClass<out|com.freeletics.khonshu.navigation.NavRoute>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>){}[0]
 
     final val destinationScope // com.freeletics.khonshu.codegen/NavDestination.destinationScope|{}destinationScope[0]
         final fun <get-destinationScope>(): kotlin.reflect/KClass<*> // com.freeletics.khonshu.codegen/NavDestination.destinationScope.<get-destinationScope>|<get-destinationScope>(){}[0]
     final val parentScope // com.freeletics.khonshu.codegen/NavDestination.parentScope|{}parentScope[0]
         final fun <get-parentScope>(): kotlin.reflect/KClass<*> // com.freeletics.khonshu.codegen/NavDestination.parentScope.<get-parentScope>|<get-parentScope>(){}[0]
     final val route // com.freeletics.khonshu.codegen/NavDestination.route|{}route[0]
-        final fun <get-route>(): kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/BaseRoute> // com.freeletics.khonshu.codegen/NavDestination.route.<get-route>|<get-route>(){}[0]
+        final fun <get-route>(): kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/NavRoute> // com.freeletics.khonshu.codegen/NavDestination.route.<get-route>|<get-route>(){}[0]
     final val stateMachine // com.freeletics.khonshu.codegen/NavDestination.stateMachine|{}stateMachine[0]
         final fun <get-stateMachine>(): kotlin.reflect/KClass<*> // com.freeletics.khonshu.codegen/NavDestination.stateMachine.<get-stateMachine>|<get-stateMachine>(){}[0]
 }

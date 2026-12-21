@@ -14,9 +14,7 @@ import androidx.savedstate.putKotlinSerializable
 import androidx.savedstate.read
 import androidx.savedstate.savedState
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.NavDestination
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.OverlayDestination
 import com.freeletics.khonshu.navigation.ScreenDestination
@@ -28,7 +26,7 @@ import kotlinx.serialization.Serializable
 @Poko
 @Immutable
 @InternalNavigationCodegenApi
-public class StackEntry<T : BaseRoute> internal constructor(
+public class StackEntry<T : NavRoute> internal constructor(
     internal val id: Id,
     public val route: T,
     private val destination: NavDestination<T>,
@@ -53,14 +51,6 @@ public class StackEntry<T : BaseRoute> internal constructor(
     public val extra: Any?
         get() = destination.extra
 
-    internal val removable
-        // cast is needed for the compiler to recognize that the when is exhaustive
-        @Suppress("USELESS_CAST")
-        get() = when (route as BaseRoute) {
-            is NavRoute -> true
-            is NavRoot -> false
-        }
-
     internal fun content(snapshot: StackSnapshot): @Composable (Modifier) -> Unit = movableContentOf<Modifier> {
         Box(modifier = it) {
             destination.content(snapshot, this@StackEntry)
@@ -79,11 +69,11 @@ public class StackEntry<T : BaseRoute> internal constructor(
     @InternalNavigationTestingApi
     public companion object {
         @InternalNavigationTestingApi
-        public fun create(id: Id, route: BaseRoute): StackEntry<BaseRoute> {
+        public fun create(id: Id, route: NavRoute): StackEntry<NavRoute> {
             return StackEntry(
                 id = id,
                 route = route,
-                destination = ScreenDestination<BaseRoute> {},
+                destination = ScreenDestination<NavRoute> {},
                 state = StackEntryState(),
                 store = StackEntryStore {},
             )
@@ -95,12 +85,12 @@ public class StackEntry<T : BaseRoute> internal constructor(
     }
 
     internal class Saver(
-        private val createRestoredEntry: (BaseRoute, Id, StackEntryState) -> StackEntry<*>,
+        private val createRestoredEntry: (NavRoute, Id, StackEntryState) -> StackEntry<*>,
         private val savedStateConfiguration: SavedStateConfiguration,
     ) : ComposeSaver<StackEntry<*>, SavedState> {
         override fun restore(value: SavedState): StackEntry<*> = value.read {
             createRestoredEntry(
-                getKotlinSerializable<BaseRoute>(KEY_ROUTE, savedStateConfiguration),
+                getKotlinSerializable<NavRoute>(KEY_ROUTE, savedStateConfiguration),
                 Id(getString(KEY_ID)),
                 StackEntryState(getSavedState(KEY_STATE)),
             )

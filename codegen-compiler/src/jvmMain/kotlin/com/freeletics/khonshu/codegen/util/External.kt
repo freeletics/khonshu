@@ -28,8 +28,7 @@ internal val localHostGraphProvider =
 // Navigator
 internal val stackSnapshot = ClassName("com.freeletics.khonshu.navigation.internal", "StackSnapshot")
 internal val stackEntry = ClassName("com.freeletics.khonshu.navigation.internal", "StackEntry")
-internal val baseRoute = ClassName("com.freeletics.khonshu.navigation", "BaseRoute")
-internal val navRoot = ClassName("com.freeletics.khonshu.navigation", "NavRoot")
+internal val navRoute = ClassName("com.freeletics.khonshu.navigation", "NavRoute")
 internal val destinationNavigator = ClassName("com.freeletics.khonshu.navigation", "DestinationNavigator")
 internal val destinationNavigator2 = ClassName("com.freeletics.khonshu.navigation", "DestinationNavigator2")
 internal val defaultDestinationNavigator =
@@ -58,13 +57,13 @@ internal val internalNavigatorApi =
 internal val simpleNavHost = ClassName("com.freeletics.khonshu.codegen", "SimpleNavHost")
 internal val simpleNavHostParameterized = simpleNavHost.parameterizedBy(
     ClassName("androidx.compose.ui", "Modifier"),
-    LambdaTypeName.get(null, navRoot, baseRoute, returnType = UNIT).copy(nullable = true),
+    LambdaTypeName.get(null, navRoute, navRoute, returnType = UNIT).copy(nullable = true),
     UNIT,
 )
 internal val simpleNavHostLambda = LambdaTypeName.get(
     null,
     ClassName("androidx.compose.ui", "Modifier"),
-    LambdaTypeName.get(null, navRoot, baseRoute, returnType = UNIT).copy(nullable = true),
+    LambdaTypeName.get(null, navRoute, navRoute, returnType = UNIT).copy(nullable = true),
     returnType = UNIT,
 )
 

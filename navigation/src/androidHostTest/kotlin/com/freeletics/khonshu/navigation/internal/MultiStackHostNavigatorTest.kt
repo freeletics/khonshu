@@ -47,6 +47,23 @@ internal class MultiStackHostNavigatorTest {
     }
 
     @Test
+    fun `only the first entry is protected when the same route is pushed again`() {
+        val hostNavigator = underTest()
+        val root = hostNavigator.snapshot.value.root
+        hostNavigator.navigateTo(SimpleRoot(2))
+        assertThat(hostNavigator.snapshot.value.canNavigateBack).isTrue()
+
+        hostNavigator.navigateBackTo<SimpleRoot>(inclusive = true)
+
+        assertThat(hostNavigator.snapshot.value.current).isSameInstanceAs(root)
+        assertThat(hostNavigator.snapshot.value.canNavigateBack).isFalse()
+        assertThrows(IllegalStateException::class.java) {
+            hostNavigator.navigateBackTo<SimpleRoot>(inclusive = true)
+        }
+        assertThat(removed).containsExactly(StackEntry.Id("101"))
+    }
+
+    @Test
     fun `visibleEntries contains new entry after navigating to screen destination`() {
         val hostNavigator = underTest()
         hostNavigator.navigateTo(SimpleRoute(2))
@@ -340,6 +357,20 @@ internal class MultiStackHostNavigatorTest {
         assertThat(hostNavigator.snapshot.value.canNavigateBack).isTrue()
 
         assertThat(removed).isEmpty()
+    }
+
+    @Test
+    fun `an overlay cannot replace the start stack`() {
+        val hostNavigator = underTest()
+        val root = hostNavigator.snapshot.value.root
+
+        assertThrows(IllegalArgumentException::class.java) {
+            hostNavigator.replaceAllBackStacks(OtherRoute(2))
+        }
+
+        assertThat(removed).containsExactly(StackEntry.Id("101"))
+        hostNavigator.switchBackStack(SimpleRoot(1))
+        assertThat(hostNavigator.snapshot.value.current).isSameInstanceAs(root)
     }
 
     @Test

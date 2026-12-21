@@ -51,19 +51,19 @@ import kotlinx.coroutines.launch
  */
 @Composable
 public fun NavHost(
-    startRoute: NavRoot,
+    startRoute: NavRoute,
     destinations: Set<NavDestination<*>>,
     modifier: Modifier = Modifier,
     deepLinkHandlers: Set<DeepLinkHandler> = setOf(),
     deepLinkPrefixes: Set<DeepLinkHandler.Prefix> = setOf(),
-    destinationChangedCallback: ((NavRoot, BaseRoute) -> Unit)? = null,
+    destinationChangedCallback: ((NavRoute, NavRoute) -> Unit)? = null,
 ) {
     val navigator = rememberHostNavigator(startRoute, destinations, deepLinkHandlers, deepLinkPrefixes)
     NavHost(navigator, modifier, destinationChangedCallback)
 }
 
 /**
- * Create a new `NavHost` with the given [HostNavigator]. The start [NavRoot], available
+ * Create a new `NavHost` with the given [HostNavigator]. The start [NavRoute], available
  * destinations and deep link handling are all dependent on the `navigator`. For more see
  * [rememberHostNavigator].
  *
@@ -74,7 +74,7 @@ public fun NavHost(
 public fun NavHost(
     navigator: HostNavigator,
     modifier: Modifier = Modifier,
-    destinationChangedCallback: ((NavRoot, BaseRoute) -> Unit)? = null,
+    destinationChangedCallback: ((NavRoute, NavRoute) -> Unit)? = null,
 ) {
     val currentSnapshot by navigator.snapshot
     val snapshot: StackSnapshot
@@ -186,14 +186,14 @@ private fun StackSnapshot.getShowableEntries(
 }
 
 @Immutable
-private data class ShowableStackEntry<T : BaseRoute>(
+private data class ShowableStackEntry<T : NavRoute>(
     val entry: StackEntry<T>,
     val modifier: Modifier,
     val content: @Composable (Modifier) -> Unit,
 )
 
 @Composable
-private fun <T : BaseRoute> Show(
+private fun <T : NavRoute> Show(
     entry: ShowableStackEntry<T>,
     saveableStateHolder: SaveableStateHolder,
 ) {
@@ -347,7 +347,7 @@ private suspend fun Animatable<Float, *>.tryAnimateTo(value: Float) {
 @Composable
 private fun DestinationChangedCallback(
     snapshot: StackSnapshot,
-    destinationChangedCallback: ((NavRoot, BaseRoute) -> Unit)?,
+    destinationChangedCallback: ((NavRoute, NavRoute) -> Unit)?,
 ) {
     if (destinationChangedCallback != null) {
         val root = snapshot.root

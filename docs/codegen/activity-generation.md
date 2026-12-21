@@ -35,9 +35,10 @@ A new parameter is the `SimpleNavHost` composable. This composable is a pre-conf
 already has all destinations and deep links added to it. This leaves 2 parameters when calling
 the composable:
 - A `Modifier` to influence how the `NavHost` is shown on screen
-- A `(NavRoot, BaseRoute) -> Unit` function that will be called whenever the currently shown destination
-  changes. This is optional and null can be passed instead.
+- An optional `(NavRoute, NavRoute) -> Unit` callback that receives the current back stack's root
+  and the visible route whenever the destination changes.
 
+Provide the start destination as a `NavRoute` in the activity scope.
 The code generation will automatically take care of creating a `HostNavigator` and
 makes it available in the `scope`. Screens navigate by injecting `DestinationNavigator2`, see
 [Navigation set up](get-started.md#navigation-set-up).

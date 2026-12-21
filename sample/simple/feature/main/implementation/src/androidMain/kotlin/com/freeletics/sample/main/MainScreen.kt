@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import com.freeletics.khonshu.codegen.ActivityScope
 import com.freeletics.khonshu.codegen.NavHostActivity
 import com.freeletics.khonshu.codegen.SimpleNavHost
-import com.freeletics.khonshu.navigation.NavRoot
+import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.sample.root.nav.RootRoute
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
@@ -31,5 +31,5 @@ internal fun MainScreen(
 @BindingContainer
 object MainModule {
     @Provides
-    fun provideRoot(): NavRoot = RootRoute
+    fun provideRoot(): NavRoute = RootRoute
 }

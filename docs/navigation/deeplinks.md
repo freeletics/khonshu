@@ -8,6 +8,12 @@ open other Activities pass an `action` to `DeepLink`. The `Intent` for deep link
 action will still be limited to the current app's package name so that deep links can't be
 hijacked by other apps.
 
+`DeepLink(routes = listOf(...))` pushes each `NavRoute` onto the app's start stack.
+To open a different back stack, pass its first screen separately, for example
+`DeepLink(root = LibraryTab, routes = listOf(BookRoute(42)))`. Back then returns to
+`LibraryTab` and finally to the app's start destination. Don't pass the start destination
+as `root`; it is already on the back stack.
+
 ## Uri based deep links
 
 `DeepLink` provides facilities to launch deep links for the current app, but on its own is

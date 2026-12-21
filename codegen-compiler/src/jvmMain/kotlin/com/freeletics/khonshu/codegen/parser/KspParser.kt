@@ -9,9 +9,10 @@ import com.freeletics.khonshu.codegen.Navigation
 import com.freeletics.khonshu.codegen.util.activityScope
 import com.freeletics.khonshu.codegen.util.appScope
 import com.freeletics.khonshu.codegen.util.asLambdaParameter
-import com.freeletics.khonshu.codegen.util.baseRoute
+import com.freeletics.khonshu.codegen.util.expandTypeAliases
 import com.freeletics.khonshu.codegen.util.functionToLambda
 import com.freeletics.khonshu.codegen.util.khonshuStateMachine
+import com.freeletics.khonshu.codegen.util.navRoute
 import com.freeletics.khonshu.codegen.util.overlay
 import com.freeletics.khonshu.codegen.util.simpleNavHost
 import com.freeletics.khonshu.codegen.util.simpleNavHostLambda
@@ -22,6 +23,7 @@ import com.google.devtools.ksp.symbol.KSAnnotation
 import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSFunctionDeclaration
 import com.google.devtools.ksp.symbol.KSType
+import com.google.devtools.ksp.symbol.KSTypeAlias
 import com.google.devtools.ksp.symbol.KSTypeParameter
 import com.google.devtools.ksp.symbol.KSValueArgument
 import com.google.devtools.ksp.symbol.KSValueParameter
@@ -43,7 +45,7 @@ internal fun KSFunctionDeclaration.toDestinationData(
 
     val navigation = Navigation(
         route = annotation.route,
-        parentScopeIsRoute = annotation.parentScopeExtendsBaseRoute(),
+        parentScopeIsRoute = annotation.parentScopeExtendsNavRoute(),
         overlay = annotation.routeExtendsOverlay(),
         destinationScope = annotation.destinationScope,
     )
@@ -205,8 +207,12 @@ private fun KSAnnotation.findArgument(name: String): KSValueArgument {
 }
 
 private fun KSFunctionDeclaration.getParameterWithType(expectedType: TypeName): ComposableParameter? {
+    return getParameter { it == expectedType }
+}
+
+private fun KSFunctionDeclaration.getParameter(condition: (TypeName) -> Boolean): ComposableParameter? {
     return parameters.firstNotNullOfOrNull { parameter ->
-        parameter.toComposableParameter { it == expectedType }
+        parameter.toComposableParameter(condition)
     }
 }
 
@@ -226,7 +232,8 @@ private fun KSValueParameter.toComposableParameter(condition: (TypeName) -> Bool
 private fun KSFunctionDeclaration.navHostParameter(logger: KSPLogger): ComposableParameter? {
     val parameter = getParameterWithType(simpleNavHost)
         ?: getParameterWithType(simpleNavHostParameterized)
-        ?: getParameterWithType(simpleNavHostLambda)
+        // the lambda can use type aliases, for example the deprecated NavRoot and BaseRoute for NavRoute
+        ?: getParameter { it.expandTypeAliases().functionToLambda() == simpleNavHostLambda }
     if (parameter == null) {
         logger.error("Could not find a NavHost parameter with type $simpleNavHost")
     }
@@ -250,9 +257,9 @@ private fun KSAnnotation.stateMachineParameters(logger: KSPLogger): Triple<Class
     return Triple(stateMachineClass, stateParameter, actionParameter)
 }
 
-private fun KSAnnotation.parentScopeExtendsBaseRoute(): Boolean {
+private fun KSAnnotation.parentScopeExtendsNavRoute(): Boolean {
     val declaration = (parentScopeType ?: return false).declaration as KSClassDeclaration
-    return declaration.allSuperTypes(false).any { it == baseRoute }
+    return declaration.allSuperTypes(false).any { it == navRoute }
 }
 
 private fun KSAnnotation.routeExtendsOverlay(): Boolean {
@@ -283,7 +290,8 @@ private fun KSClassDeclaration.allSuperTypes(
     val parentTypeParameters = typeParameters
     val parentTypeArguments = (typeName as? ParameterizedTypeName)?.typeArguments ?: emptyList()
     superTypes.forEach { superTypeReference ->
-        val superType = superTypeReference.resolve()
+        // without resolving type parameters only the raw type matters, so it's enough to follow the alias
+        val superType = superTypeReference.resolve().let { if (resolveTypeParameters) it else it.expandTypeAlias() }
         var superTypeName: TypeName
         if (resolveTypeParameters) {
             superTypeName = superType.toTypeName(parentTypeParameters.toTypeParameterResolver())
@@ -303,6 +311,11 @@ private fun KSClassDeclaration.allSuperTypes(
         val superDeclaration = superType.declaration as? KSClassDeclaration ?: return@forEach
         yieldAll(superDeclaration.allSuperTypes(superTypeName, resolveTypeParameters))
     }
+}
+
+private fun KSType.expandTypeAlias(): KSType {
+    val alias = declaration as? KSTypeAlias ?: return this
+    return alias.type.resolve().expandTypeAlias()
 }
 
 /**

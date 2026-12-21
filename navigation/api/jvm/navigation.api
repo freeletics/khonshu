@@ -1,6 +1,3 @@
-public abstract interface class com/freeletics/khonshu/navigation/BaseRoute {
-}
-
 public abstract class com/freeletics/khonshu/navigation/DestinationNavigator : com/freeletics/khonshu/navigation/PlatformNavigator, com/freeletics/khonshu/navigation/Navigator {
 	public static final field $stable I
 	public fun <init> (Lcom/freeletics/khonshu/navigation/HostNavigator;)V
@@ -9,9 +6,9 @@ public abstract class com/freeletics/khonshu/navigation/DestinationNavigator : c
 	public fun navigateBackTo (Lkotlin/reflect/KClass;Z)V
 	public fun navigateTo (Lcom/freeletics/khonshu/navigation/NavRoute;)V
 	public fun navigateUp ()V
-	public fun replaceAllBackStacks (Lcom/freeletics/khonshu/navigation/NavRoot;)V
-	public fun showRoot (Lcom/freeletics/khonshu/navigation/NavRoot;)V
-	public fun switchBackStack (Lcom/freeletics/khonshu/navigation/NavRoot;)V
+	public fun replaceAllBackStacks (Lcom/freeletics/khonshu/navigation/NavRoute;)V
+	public fun showRoot (Lcom/freeletics/khonshu/navigation/NavRoute;)V
+	public fun switchBackStack (Lcom/freeletics/khonshu/navigation/NavRoute;)V
 }
 
 public abstract interface class com/freeletics/khonshu/navigation/DestinationNavigator2 : com/freeletics/khonshu/navigation/Navigator {
@@ -31,7 +28,7 @@ public abstract class com/freeletics/khonshu/navigation/HostNavigator : com/free
 }
 
 public final class com/freeletics/khonshu/navigation/HostNavigatorKt {
-	public static final fun rememberHostNavigator (Lcom/freeletics/khonshu/navigation/NavRoot;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Landroidx/compose/runtime/Composer;II)Lcom/freeletics/khonshu/navigation/HostNavigator;
+	public static final fun rememberHostNavigator (Lcom/freeletics/khonshu/navigation/NavRoute;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Landroidx/compose/runtime/Composer;II)Lcom/freeletics/khonshu/navigation/HostNavigator;
 }
 
 public abstract class com/freeletics/khonshu/navigation/NavDestination {
@@ -40,13 +37,10 @@ public abstract class com/freeletics/khonshu/navigation/NavDestination {
 
 public final class com/freeletics/khonshu/navigation/NavHostKt {
 	public static final fun NavHost (Lcom/freeletics/khonshu/navigation/HostNavigator;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun NavHost (Lcom/freeletics/khonshu/navigation/NavRoot;Ljava/util/Set;Landroidx/compose/ui/Modifier;Ljava/util/Set;Ljava/util/Set;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun NavHost (Lcom/freeletics/khonshu/navigation/NavRoute;Ljava/util/Set;Landroidx/compose/ui/Modifier;Ljava/util/Set;Ljava/util/Set;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
-public abstract interface class com/freeletics/khonshu/navigation/NavRoot : com/freeletics/khonshu/navigation/BaseRoute {
-}
-
-public abstract interface class com/freeletics/khonshu/navigation/NavRoute : com/freeletics/khonshu/navigation/BaseRoute {
+public abstract interface class com/freeletics/khonshu/navigation/NavRoute {
 }
 
 public final synthetic class com/freeletics/khonshu/navigation/NavigationResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
@@ -108,9 +102,9 @@ public abstract interface class com/freeletics/khonshu/navigation/Navigator {
 	public static synthetic fun navigateBackTo$default (Lcom/freeletics/khonshu/navigation/Navigator;Lkotlin/reflect/KClass;ZILjava/lang/Object;)V
 	public abstract fun navigateTo (Lcom/freeletics/khonshu/navigation/NavRoute;)V
 	public abstract fun navigateUp ()V
-	public abstract fun replaceAllBackStacks (Lcom/freeletics/khonshu/navigation/NavRoot;)V
-	public abstract fun showRoot (Lcom/freeletics/khonshu/navigation/NavRoot;)V
-	public abstract fun switchBackStack (Lcom/freeletics/khonshu/navigation/NavRoot;)V
+	public abstract fun replaceAllBackStacks (Lcom/freeletics/khonshu/navigation/NavRoute;)V
+	public abstract fun showRoot (Lcom/freeletics/khonshu/navigation/NavRoute;)V
+	public abstract fun switchBackStack (Lcom/freeletics/khonshu/navigation/NavRoute;)V
 }
 
 public final class com/freeletics/khonshu/navigation/Navigator$Companion {
@@ -177,9 +171,9 @@ public final class com/freeletics/khonshu/navigation/deeplinks/DeepLinkHandler$P
 }
 
 public final class com/freeletics/khonshu/navigation/deeplinks/DeepLinkKt {
-	public static final fun DeepLink (Lcom/freeletics/khonshu/navigation/NavRoot;Ljava/util/List;)Lcom/freeletics/khonshu/navigation/deeplinks/DeepLink;
+	public static final fun DeepLink (Lcom/freeletics/khonshu/navigation/NavRoute;Ljava/util/List;)Lcom/freeletics/khonshu/navigation/deeplinks/DeepLink;
 	public static final fun DeepLink (Ljava/util/List;)Lcom/freeletics/khonshu/navigation/deeplinks/DeepLink;
-	public static synthetic fun DeepLink$default (Lcom/freeletics/khonshu/navigation/NavRoot;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/navigation/deeplinks/DeepLink;
+	public static synthetic fun DeepLink$default (Lcom/freeletics/khonshu/navigation/NavRoute;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/navigation/deeplinks/DeepLink;
 }
 
 public final class com/freeletics/khonshu/navigation/deeplinks/HandleDeepLinkKt {
@@ -198,7 +192,7 @@ public final class com/freeletics/khonshu/navigation/deeplinks/LaunchInfo {
 public final class com/freeletics/khonshu/navigation/internal/ComposableSingletons$StackEntryKt {
 	public static final field INSTANCE Lcom/freeletics/khonshu/navigation/internal/ComposableSingletons$StackEntryKt;
 	public fun <init> ()V
-	public final fun getLambda$312382450$khonshu_navigation ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-715429864$khonshu_navigation ()Lkotlin/jvm/functions/Function3;
 }
 
 public abstract interface annotation class com/freeletics/khonshu/navigation/internal/InternalNavigationApi : java/lang/annotation/Annotation {

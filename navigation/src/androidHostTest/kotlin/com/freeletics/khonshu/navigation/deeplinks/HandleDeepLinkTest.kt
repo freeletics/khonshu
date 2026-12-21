@@ -1,7 +1,6 @@
 package com.freeletics.khonshu.navigation.deeplinks
 
 import com.eygraber.uri.toKmpUri
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.HostNavigator
 import com.freeletics.khonshu.navigation.internal.MultiStack
 import com.freeletics.khonshu.navigation.internal.MultiStackHostNavigator
@@ -25,7 +24,7 @@ internal class HandleDeepLinkTest {
         return MultiStackHostNavigator(MultiStack.createWith(SimpleRoot(1), factory::create))
     }
 
-    private fun HostNavigator.testHandleDeepLink(routes: List<BaseRoute>): Boolean {
+    private fun HostNavigator.testHandleDeepLink(link: DeepLink): Boolean {
         return handleDeepLink(
             launchInfo = LaunchInfo("https://example.com/test".toKmpUri()),
             deepLinkHandlers = setOf(
@@ -39,7 +38,7 @@ internal class HandleDeepLinkTest {
                         pathParameters: Map<String, String>,
                         queryParameters: Map<String, String>,
                     ): DeepLink {
-                        return DeepLink(routes)
+                        return link
                     }
                 },
             ),
@@ -51,7 +50,7 @@ internal class HandleDeepLinkTest {
     fun `deep link with start root`() {
         val hostNavigator = underTest()
         val exception = assertThrows(IllegalArgumentException::class.java) {
-            hostNavigator.testHandleDeepLink(listOf(SimpleRoot(3)))
+            hostNavigator.testHandleDeepLink(DeepLink(root = SimpleRoot(3)))
         }
 
         assertThat(exception).hasMessageThat().isEqualTo(
@@ -62,20 +61,19 @@ internal class HandleDeepLinkTest {
     }
 
     @Test
-    fun `deep links passed with a root at an index other than the first`() {
+    fun `a route in the list is pushed even when it has the same type as the start root`() {
         val hostNavigator = underTest()
-        val exception = assertThrows(IllegalArgumentException::class.java) {
-            hostNavigator.testHandleDeepLink(listOf(SimpleRoute(1), SimpleRoot(3)))
-        }
+        hostNavigator.testHandleDeepLink(DeepLink(listOf(SimpleRoute(1), SimpleRoot(3))))
 
-        assertThat(exception).hasMessageThat()
-            .isEqualTo("NavRoot can only be the first element of a deep link")
+        assertThat(hostNavigator.snapshot.value.entries.map { it.route })
+            .containsExactly(SimpleRoot(1), SimpleRoute(1), SimpleRoot(3))
+            .inOrder()
     }
 
     @Test
     fun `deep links passed with a NavRoute`() {
         val hostNavigator = underTest()
-        hostNavigator.testHandleDeepLink(listOf(SimpleRoute(2)))
+        hostNavigator.testHandleDeepLink(DeepLink(listOf(SimpleRoute(2))))
 
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(
@@ -98,7 +96,7 @@ internal class HandleDeepLinkTest {
     fun `deep links passed with a NavRoute when not at root`() {
         val hostNavigator = underTest()
         hostNavigator.navigateTo(OtherRoute(3))
-        hostNavigator.testHandleDeepLink(listOf(SimpleRoute(2)))
+        hostNavigator.testHandleDeepLink(DeepLink(listOf(SimpleRoute(2))))
 
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(
@@ -121,13 +119,14 @@ internal class HandleDeepLinkTest {
     }
 
     @Test
-    fun `deep links passed with a NavRoot`() {
+    fun `deep link with an explicit root creates a separate stack`() {
         val hostNavigator = underTest()
-        hostNavigator.testHandleDeepLink(listOf(OtherRoot(2)))
+        hostNavigator.testHandleDeepLink(DeepLink(root = SimpleRoute(2)))
 
+        assertThat(hostNavigator.snapshot.value.root.route).isEqualTo(SimpleRoute(2))
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(
-                factory.create(StackEntry.Id("102"), OtherRoot(2)),
+                factory.create(StackEntry.Id("102"), SimpleRoute(2)),
             )
             .inOrder()
         assertThat(hostNavigator.snapshot.value.canNavigateBack).isTrue()
@@ -143,10 +142,10 @@ internal class HandleDeepLinkTest {
     }
 
     @Test
-    fun `deep links passed with a NavRoot when not at start root`() {
+    fun `deep link with an explicit root when not at start root`() {
         val hostNavigator = underTest()
         hostNavigator.switchBackStack(OtherRoot(1))
-        hostNavigator.testHandleDeepLink(listOf(OtherRoot(2)))
+        hostNavigator.testHandleDeepLink(DeepLink(root = OtherRoot(2)))
 
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(
@@ -169,9 +168,9 @@ internal class HandleDeepLinkTest {
     }
 
     @Test
-    fun `deep links passed with NavRoot and NavRoute`() {
+    fun `deep link with an explicit root and a route`() {
         val hostNavigator = underTest()
-        hostNavigator.testHandleDeepLink(listOf(OtherRoot(2), SimpleRoute(3)))
+        hostNavigator.testHandleDeepLink(DeepLink(root = OtherRoot(2), routes = listOf(SimpleRoute(3))))
 
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(
@@ -202,7 +201,7 @@ internal class HandleDeepLinkTest {
     @Test
     fun `deep links passed with multiple NavRoutes`() {
         val hostNavigator = underTest()
-        hostNavigator.testHandleDeepLink(listOf(SimpleRoute(2), SimpleRoute(3), OtherRoute(4), ThirdRoute(5)))
+        hostNavigator.testHandleDeepLink(DeepLink(listOf(SimpleRoute(2), SimpleRoute(3), OtherRoute(4), ThirdRoute(5))))
 
         assertThat(hostNavigator.snapshot.value.visibleEntries)
             .containsExactly(

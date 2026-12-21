@@ -55,7 +55,7 @@ public interface DestinationNavigator2 : Navigator {
      *
      * This is a no-op while this navigator's destination is not the current destination.
      */
-    override fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean)
+    override fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean)
 
     /**
      * See [HostNavigator.navigate].

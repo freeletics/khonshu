@@ -218,7 +218,7 @@ public interface NavigatorTurbine {
      *
      * @throws AssertionError - if the next event was not a matching event.
      */
-    public suspend fun awaitSwitchBackStack(root: NavRoot)
+    public suspend fun awaitSwitchBackStack(root: NavRoute)
 
     /**
      * Assert that the next event received was a "show root" navigation event with matching
@@ -226,7 +226,7 @@ public interface NavigatorTurbine {
      *
      * @throws AssertionError - if the next event was not a matching event.
      */
-    public suspend fun awaitShowRoot(root: NavRoot)
+    public suspend fun awaitShowRoot(root: NavRoute)
 
     /**
      * Assert that the next event received was a "replace all back stacks" navigation event with matching
@@ -234,7 +234,7 @@ public interface NavigatorTurbine {
      *
      * @throws AssertionError - if the next event was not a matching event.
      */
-    public suspend fun awaitReplaceAllBackStacks(root: NavRoot)
+    public suspend fun awaitReplaceAllBackStacks(root: NavRoute)
 
     /**
      * Assert that the next event received was a navigate for result event to [request].
@@ -347,17 +347,17 @@ internal class DefaultNavigatorTurbine @OptIn(InternalNavigationApi::class) cons
         Truth.assertThat(turbine.awaitItem()).isEqualTo(event)
     }
 
-    override suspend fun awaitSwitchBackStack(root: NavRoot) {
+    override suspend fun awaitSwitchBackStack(root: NavRoute) {
         val event = SwitchBackStackEvent(root)
         Truth.assertThat(turbine.awaitItem()).isEqualTo(event)
     }
 
-    override suspend fun awaitShowRoot(root: NavRoot) {
+    override suspend fun awaitShowRoot(root: NavRoute) {
         val event = ShowRootEvent(root)
         Truth.assertThat(turbine.awaitItem()).isEqualTo(event)
     }
 
-    override suspend fun awaitReplaceAllBackStacks(root: NavRoot) {
+    override suspend fun awaitReplaceAllBackStacks(root: NavRoute) {
         val event = ReplaceAllBackStacksEvent(root)
         Truth.assertThat(turbine.awaitItem()).isEqualTo(event)
     }

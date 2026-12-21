@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.serialization.Serializable
 
 public class TestHostNavigator(
-    override var startRoot: NavRoot = DummyRoot,
+    override var startRoot: NavRoute = DummyRoot,
 ) : HostNavigator() {
     @InternalNavigationCodegenApi
     private val fakeEntry = StackEntry.create(StackEntry.Id(""), DummyRoute)
@@ -105,7 +105,7 @@ public class TestHostNavigator(
             }
         }
 
-        override fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
+        override fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
             if (isCurrentDestination) {
                 this@TestHostNavigator.navigateBackTo(popUpTo, inclusive)
             }
@@ -134,19 +134,19 @@ public class TestHostNavigator(
         eventTurbine += BackEvent
     }
 
-    override fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
+    override fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
         eventTurbine += BackToEvent(popUpTo, inclusive)
     }
 
-    override fun switchBackStack(root: NavRoot) {
+    override fun switchBackStack(root: NavRoute) {
         eventTurbine += SwitchBackStackEvent(root)
     }
 
-    override fun showRoot(root: NavRoot) {
+    override fun showRoot(root: NavRoute) {
         eventTurbine += ShowRootEvent(root)
     }
 
-    override fun replaceAllBackStacks(root: NavRoot) {
+    override fun replaceAllBackStacks(root: NavRoute) {
         startRoot = root
         eventTurbine += ReplaceAllBackStacksEvent(root)
     }
@@ -164,7 +164,7 @@ public class TestHostNavigator(
     }
 
     @Serializable
-    private object DummyRoot : NavRoot
+    private object DummyRoot : NavRoute
 
     @Serializable
     private object DummyRoute : NavRoute

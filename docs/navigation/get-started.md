@@ -47,8 +47,9 @@ data class DetailScreenRoute(
 
 !!!note
 
-    For screens at the root of a back stack, like the start destination or a screen for a bottom navigation tab,
-    there is a separate `NavRoot` interface. This nicely separates start destinations from regular destinations.
+    The start destination and each bottom navigation tab use `NavRoute` too. A screen can
+    start a back stack or be pushed onto an existing one. `NavRoot` and `BaseRoute` are
+    deprecated, see the [migration guide](migration-nav-route.md).
 
 
 ### NavDestination

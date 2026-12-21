@@ -10,8 +10,6 @@ import androidx.savedstate.SavedState
 import androidx.savedstate.read
 import androidx.savedstate.savedState
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.freeletics.khonshu.navigation.BaseRoute
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.StackEntryState
 
@@ -20,7 +18,7 @@ internal class MultiStack @VisibleForTesting internal constructor(
     private val allStacks: ArrayList<Stack>,
     private var startStack: Stack,
     private var currentStack: Stack,
-    private val createEntry: (BaseRoute) -> StackEntry<*>,
+    private val createEntry: (NavRoute) -> StackEntry<*>,
 ) {
     private val snapshotState: MutableState<StackSnapshot> =
         mutableStateOf(currentStack.snapshot(startStack.rootEntry))
@@ -34,11 +32,11 @@ internal class MultiStack @VisibleForTesting internal constructor(
     val currentEntry: StackEntry<*>
         get() = currentStack.currentEntry
 
-    private fun getBackStack(root: NavRoot): Stack? {
+    private fun getBackStack(root: NavRoute): Stack? {
         return allStacks.find { it.id == root.destinationId }
     }
 
-    private fun createBackStack(root: NavRoot): Stack {
+    private fun createBackStack(root: NavRoute): Stack {
         val newStack = Stack.createWith(root, createEntry)
         allStacks.add(newStack)
         return newStack
@@ -82,7 +80,7 @@ internal class MultiStack @VisibleForTesting internal constructor(
         updateVisibleDestinations(notify)
     }
 
-    fun <T : BaseRoute> popUpTo(
+    fun <T : NavRoute> popUpTo(
         destinationId: DestinationId<T>,
         isInclusive: Boolean,
         notify: Boolean = true,
@@ -91,7 +89,7 @@ internal class MultiStack @VisibleForTesting internal constructor(
         updateVisibleDestinations(notify)
     }
 
-    fun switchStack(root: NavRoot, clearTargetStack: Boolean, notify: Boolean = true) {
+    fun switchStack(root: NavRoute, clearTargetStack: Boolean, notify: Boolean = true) {
         val stack = getBackStack(root)
         currentStack = if (stack != null) {
             if (clearTargetStack) {
@@ -109,14 +107,13 @@ internal class MultiStack @VisibleForTesting internal constructor(
         updateVisibleDestinations(notify)
     }
 
-    fun replaceAll(root: NavRoot, notify: Boolean = true) {
-        // remove all stacks
+    fun replaceAll(root: NavRoute, notify: Boolean = true) {
+        val newStack = Stack.createWith(root, createEntry)
         while (allStacks.isNotEmpty()) {
             removeBackStack(allStacks.last())
         }
 
-        // create new stack with the root
-        val newStack = createBackStack(root)
+        allStacks.add(newStack)
         startStack = newStack
         currentStack = newStack
 
@@ -125,8 +122,8 @@ internal class MultiStack @VisibleForTesting internal constructor(
 
     companion object {
         fun createWith(
-            root: NavRoot,
-            createEntry: (BaseRoute) -> StackEntry<*>,
+            root: NavRoute,
+            createEntry: (NavRoute) -> StackEntry<*>,
         ): MultiStack {
             val startStack = Stack.createWith(root, createEntry)
             return MultiStack(
@@ -143,8 +140,8 @@ internal class MultiStack @VisibleForTesting internal constructor(
     }
 
     class Saver(
-        private val createEntry: (BaseRoute) -> StackEntry<*>,
-        createRestoredEntry: (BaseRoute, StackEntry.Id, StackEntryState) -> StackEntry<*>,
+        private val createEntry: (NavRoute) -> StackEntry<*>,
+        createRestoredEntry: (NavRoute, StackEntry.Id, StackEntryState) -> StackEntry<*>,
         savedStateConfiguration: SavedStateConfiguration,
     ) : ComposeSaver<MultiStack, SavedState> {
         private val stackSaver = Stack.Saver(createEntry, createRestoredEntry, savedStateConfiguration)

@@ -13,6 +13,8 @@ import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.UNIT
+import com.squareup.kotlinpoet.tag
+import com.squareup.kotlinpoet.tags.TypeAliasTag
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.ForScope
@@ -162,6 +164,26 @@ internal fun Navigation?.asClassName(): ClassName {
 
 internal fun TypeName.asLambdaParameter(): TypeName {
     return LambdaTypeName.get(null, this, returnType = UNIT)
+}
+
+// KotlinPoet represents a type alias as a ClassName of the alias itself and only keeps the type that it
+// stands for in a tag. This replaces all aliases, including the ones in type arguments and parameters of
+// lambdas, with the types that they stand for.
+internal fun TypeName.expandTypeAliases(): TypeName {
+    val abbreviatedType = tag<TypeAliasTag>()?.abbreviatedType
+    if (abbreviatedType != null) {
+        return abbreviatedType.expandTypeAliases().copy(nullable = isNullable || abbreviatedType.isNullable)
+    }
+    if (this is LambdaTypeName) {
+        val parameters = parameters.map { it.toBuilder(type = it.type.expandTypeAliases()).build() }
+        return LambdaTypeName.get(receiver?.expandTypeAliases(), parameters, returnType.expandTypeAliases())
+            .copy(nullable = isNullable)
+    }
+    if (this is ParameterizedTypeName) {
+        return rawType.parameterizedBy(typeArguments.map { it.expandTypeAliases() })
+            .copy(nullable = isNullable)
+    }
+    return this
 }
 
 // KSP and Anvil don't have the same behavior for returning lambdas

@@ -1,6 +1,6 @@
 package com.freeletics.khonshu.codegen
 
-import com.freeletics.khonshu.navigation.BaseRoute
+import com.freeletics.khonshu.navigation.NavRoute
 import dev.zacsweers.metro.AppScope
 import kotlin.reflect.KClass
 
@@ -17,7 +17,7 @@ import kotlin.reflect.KClass
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
 public annotation class NavDestination(
-    val route: KClass<out BaseRoute>,
+    val route: KClass<out NavRoute>,
     val parentScope: KClass<*> = ActivityScope::class,
     val stateMachine: KClass<*>,
     val destinationScope: KClass<*> = AppScope::class,
