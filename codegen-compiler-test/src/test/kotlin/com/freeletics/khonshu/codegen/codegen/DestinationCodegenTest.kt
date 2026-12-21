@@ -78,7 +78,6 @@ internal class DestinationCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
             import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
@@ -137,10 +136,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
@@ -265,7 +260,6 @@ internal class DestinationCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
             import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
@@ -324,10 +318,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
@@ -455,7 +445,6 @@ internal class DestinationCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
             import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
@@ -514,10 +503,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestOverlayRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestOverlayRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestOverlayRoute>): TestOverlayRoute = stackEntry.route
@@ -663,7 +648,6 @@ internal class DestinationCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
             import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
@@ -734,10 +718,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
@@ -866,7 +846,6 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
@@ -923,10 +902,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
@@ -1043,7 +1018,6 @@ internal class DestinationCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
             import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
@@ -1102,10 +1076,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
@@ -1227,7 +1197,6 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.lifecycle.SavedStateHandle
             import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
@@ -1284,10 +1253,6 @@ internal class DestinationCodegenTest {
                   it.close()
                 }
               }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
 
               @Provides
               public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route

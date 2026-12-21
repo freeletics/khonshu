@@ -7,7 +7,6 @@ import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.saveable.Saver as ComposeSaver
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.SavedStateHandle
 import androidx.savedstate.SavedState
 import androidx.savedstate.getKotlinSerializable
 import androidx.savedstate.putKotlinSerializable
@@ -43,11 +42,6 @@ public class StackEntry<T : BaseRoute> internal constructor(
 
     internal val parentDesintationId: DestinationId<*>?
         get() = destination.parent
-
-    // for now to be compatible with codegen and not expose StackEntryState publicly yet
-    @InternalNavigationCodegenApi
-    public val savedStateHandle: SavedStateHandle
-        get() = state.savedStateHandle()
 
     @InternalNavigationCodegenApi
     public val extra: Any?
