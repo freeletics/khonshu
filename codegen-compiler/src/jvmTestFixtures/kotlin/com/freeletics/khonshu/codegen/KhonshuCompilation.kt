@@ -41,12 +41,13 @@ interface KhonshuCompilation {
         fun kspCompilation(
             @Language("kotlin") source: String,
             fileName: String = "Test.kt",
+            additionalSources: List<Pair<String, String>> = emptyList(),
             compilerPlugins: List<CompilerPluginRegistrar> = emptyList(),
             symbolProcessors: List<SymbolProcessorProvider> = emptyList(),
             warningsAsErrors: Boolean = true,
         ): KhonshuCompilation {
             return KspKhonshuCompilation(
-                sources = listOf(fileName to source),
+                sources = listOf(fileName to source) + additionalSources,
                 compilerPlugins = compilerPlugins,
                 symbolProcessors = symbolProcessors,
                 warningsAsErrors = warningsAsErrors,

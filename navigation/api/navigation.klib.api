@@ -70,6 +70,11 @@ abstract interface com.freeletics.khonshu.navigation/Navigator { // com.freeleti
     }
 }
 
+abstract interface com.freeletics.khonshu.navigation/ShareableRoute : com.freeletics.khonshu.navigation/NavRoute { // com.freeletics.khonshu.navigation/ShareableRoute|null[0]
+    abstract val webUri // com.freeletics.khonshu.navigation/ShareableRoute.webUri|{}webUri[0]
+        abstract fun <get-webUri>(): kotlin/String? // com.freeletics.khonshu.navigation/ShareableRoute.webUri.<get-webUri>|<get-webUri>(){}[0]
+}
+
 sealed interface com.freeletics.khonshu.navigation/BaseRoute // com.freeletics.khonshu.navigation/BaseRoute|null[0]
 
 abstract class com.freeletics.khonshu.navigation/DestinationNavigator : com.freeletics.khonshu.navigation/Navigator, com.freeletics.khonshu.navigation/PlatformNavigator { // com.freeletics.khonshu.navigation/DestinationNavigator|null[0]

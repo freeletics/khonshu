@@ -3,6 +3,16 @@ package com.freeletics.khonshu.navigation
 public sealed interface BaseRoute
 
 /**
+ * Marks a route that can provide a URL to share from the Android Recents screen.
+ */
+public interface ShareableRoute : NavRoute {
+    /**
+     * The web URL for this destination, or `null` if it should not be shared.
+     */
+    public val webUri: String?
+}
+
+/**
  * Represents the route to a destination.
  *
  * The instance of this will be put into the navigation arguments as a [kotlinx.serialization.Serializable] and is then

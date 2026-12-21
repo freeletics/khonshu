@@ -126,6 +126,10 @@ public final class com/freeletics/khonshu/navigation/ScreenDestination : com/fre
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Lkotlin/reflect/KClass;Ljava/lang/Object;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
+public abstract interface class com/freeletics/khonshu/navigation/ShareableRoute : com/freeletics/khonshu/navigation/NavRoute {
+	public abstract fun getWebUri ()Ljava/lang/String;
+}
+
 public final class com/freeletics/khonshu/navigation/StackEntryState {
 	public static final field $stable I
 	public fun <init> ()V

@@ -37,6 +37,14 @@ internal class HostActivityCodegenTest {
         ),
         composableParameter = emptyList(),
     )
+    private val assistContentTestSource = "android/app/assist/AssistContent.kt" to
+        """
+        package android.app.assist
+
+        class AssistContent {
+            var webUri: android.net.Uri? = null
+        }
+        """.trimIndent()
 
     @Test
     fun `generates code for NavHostActivityData`() {
@@ -76,6 +84,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -96,6 +106,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -110,6 +121,7 @@ internal class HostActivityCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
+            import kotlin.String
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
@@ -182,6 +194,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTestActivity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -200,11 +214,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -235,7 +257,7 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(data, "com/test/Test.kt", source, expected)
+        test(data, "com/test/Test.kt", source, expected, additionalSources = listOf(assistContentTestSource))
     }
 
     @Test
@@ -279,6 +301,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -299,6 +323,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -313,6 +338,7 @@ internal class HostActivityCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
+            import kotlin.String
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
@@ -385,6 +411,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTestActivity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -403,11 +431,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -438,7 +474,13 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(withDefaultValues, "com/test/Test.kt", source, expected)
+        test(
+            withDefaultValues,
+            "com/test/Test.kt",
+            source,
+            expected,
+            additionalSources = listOf(assistContentTestSource),
+        )
     }
 
     @Test
@@ -506,6 +548,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -526,6 +570,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -624,6 +669,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTest2Activity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -642,11 +689,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -685,7 +740,13 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(withInjectedParameters, "com/test/Test2.kt", source, expected)
+        test(
+            withInjectedParameters,
+            "com/test/Test2.kt",
+            source,
+            expected,
+            additionalSources = listOf(assistContentTestSource),
+        )
     }
 
     @Test
@@ -729,6 +790,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -748,6 +811,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -762,6 +826,7 @@ internal class HostActivityCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
+            import kotlin.String
             import kotlin.collections.Set
             import kotlin.reflect.KClass
 
@@ -832,6 +897,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTestActivity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -850,11 +917,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -880,7 +955,13 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(withoutSendAction, "com/test/Test.kt", source, expected)
+        test(
+            withoutSendAction,
+            "com/test/Test.kt",
+            source,
+            expected,
+            additionalSources = listOf(assistContentTestSource),
+        )
     }
 
     @Test
@@ -924,6 +1005,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -944,6 +1027,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -958,6 +1042,7 @@ internal class HostActivityCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
+            import kotlin.String
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
@@ -1030,6 +1115,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTestActivity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -1048,11 +1135,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -1082,7 +1177,13 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(withoutSendAction, "com/test/Test.kt", source, expected)
+        test(
+            withoutSendAction,
+            "com/test/Test.kt",
+            source,
+            expected,
+            additionalSources = listOf(assistContentTestSource),
+        )
     }
 
     @Test
@@ -1127,6 +1228,8 @@ internal class HostActivityCodegenTest {
             package com.test
 
             import android.`annotation`.SuppressLint
+            import android.app.assist.AssistContent
+            import android.net.Uri
             import android.os.Bundle
             import androidx.activity.ComponentActivity
             import androidx.activity.compose.setContent
@@ -1147,6 +1250,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
             import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.ShareableRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -1161,6 +1265,7 @@ internal class HostActivityCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
+            import kotlin.String
             import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
@@ -1233,6 +1338,8 @@ internal class HostActivityCodegenTest {
             public class KhonshuTestActivity : ComponentActivity() {
               private var savedStateHandle: SavedStateHandle? = null
 
+              private var currentWebUri: String? = null
+
               override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContent {
@@ -1251,11 +1358,19 @@ internal class HostActivityCodegenTest {
                       NavHost(
                         navigator = remember(graph) { graph.hostNavigator },
                         modifier = modifier,
-                        destinationChangedCallback = destinationChangedCallback,
+                        destinationChangedCallback = { root, route ->
+                          currentWebUri = (route as? ShareableRoute)?.webUri
+                          destinationChangedCallback?.invoke(root, route)
+                        },
                       )
                     }
                   }
                 }
+              }
+
+              override fun onProvideAssistContent(outContent: AssistContent) {
+                super.onProvideAssistContent(outContent)
+                outContent.webUri = currentWebUri?.let(Uri::parse)
               }
 
               override fun onSaveInstanceState(outState: Bundle) {
@@ -1286,6 +1401,12 @@ internal class HostActivityCodegenTest {
 
             """.trimIndent()
 
-        test(withLambdaParameter, "com/test/Test.kt", source, expected)
+        test(
+            withLambdaParameter,
+            "com/test/Test.kt",
+            source,
+            expected,
+            additionalSources = listOf(assistContentTestSource),
+        )
     }
 }
