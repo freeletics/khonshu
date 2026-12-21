@@ -77,9 +77,12 @@ qualifier needs to be added.
 
 ## NavDestination
 
-A `NavDestination` is automatically generated for each annotated screen. The type of the generated
-destination is based on the used `NavRoute`. To get an `OverlayDestination` the route class needs
-to implement the `Overlay` marker interface.
+`@NavDestination` generates a `ScreenDestination` by default. For a dialog or bottom sheet,
+set `overlay = true` to generate an `OverlayDestination` instead.
+
+The deprecated `Overlay` marker still works with or without the flag. To migrate, set
+`overlay = true` on each `@NavDestination` that uses the route, then remove `Overlay` from
+the route.
 
 To avoid having to access any generated code the destination is directly contributed to
 a `Set<NavDestination>` which can then be injected where the `NavHost` is

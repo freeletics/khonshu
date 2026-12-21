@@ -44,7 +44,7 @@ internal fun KSFunctionDeclaration.toDestinationData(
     val navigation = Navigation(
         route = annotation.route,
         parentScopeIsRoute = annotation.parentScopeExtendsBaseRoute(),
-        overlay = annotation.routeExtendsOverlay(),
+        overlay = annotation.overlayFlag || annotation.routeExtendsOverlay(),
         destinationScope = annotation.destinationScope,
     )
 
@@ -164,6 +164,13 @@ private val KSAnnotation.stateMachine: ClassName
 private val KSAnnotation.destinationScope: ClassName
     get() = findTypeArgumentWithDefault("destinationScope")
 
+private val KSAnnotation.overlayFlag: Boolean
+    get() {
+        val value = findArgumentOrNull("overlay")?.value ?: return false
+        return value as? Boolean
+            ?: error("Expected argument overlay in ${shortName.asString()} to be a boolean, was $value")
+    }
+
 private val KSAnnotation.activityBaseClass: ClassName
     get() = findTypeArgument("activityBaseClass").toClassName()
 
@@ -184,24 +191,19 @@ private fun KSAnnotation.findTypeArgumentWithDefault(name: String): ClassName {
 }
 
 private fun KSAnnotation.findTypeArgumentOrNull(name: String): KSType? {
-    val argument = arguments.find { it.name?.asString() == name }
-        ?: defaultArguments.find { it.name?.asString() == name }
-        ?: return null
-    val value = argument.value ?: return null
+    val value = findArgumentOrNull(name)?.value ?: return null
     return value as? KSType
         ?: error("Expected argument $name in ${shortName.asString()} to be a type, was $value")
 }
 
 private fun KSAnnotation.findTypeArgument(name: String): KSType {
-    val argument = findArgument(name)
-    return argument.value as? KSType
-        ?: error("Expected argument $name in ${shortName.asString()} to be a type was ${argument.value}")
+    return findTypeArgumentOrNull(name)
+        ?: error("Could not find argument $name in ${shortName.asString()}")
 }
 
-private fun KSAnnotation.findArgument(name: String): KSValueArgument {
+private fun KSAnnotation.findArgumentOrNull(name: String): KSValueArgument? {
     return arguments.find { it.name?.asString() == name }
         ?: defaultArguments.find { it.name?.asString() == name }
-        ?: error("Could not find argument $name in ${shortName.asString()}")
 }
 
 private fun KSFunctionDeclaration.getParameterWithType(expectedType: TypeName): ComposableParameter? {

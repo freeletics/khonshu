@@ -1,7 +1,6 @@
 package com.test
 
 import com.freeletics.flowredux2.FlowReduxStateMachineFactory
-import com.freeletics.khonshu.codegen.Overlay
 import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.statemachine.StateMachine
@@ -13,8 +12,6 @@ public class TestScreen
 public class TestClass
 
 public class TestRoute : NavRoute
-
-public class TestOverlayRoute : NavRoute, Overlay
 
 public class TestRoot : NavRoot
 

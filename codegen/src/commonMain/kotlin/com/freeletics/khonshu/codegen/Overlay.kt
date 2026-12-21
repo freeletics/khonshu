@@ -1,8 +1,7 @@
 package com.freeletics.khonshu.codegen
 
 /**
- * Marker interface to add to a `NavRoute`. This will make the codegen generate
- * an `OverlayDestination` instead of a `ScreenDestination` for Composables
- * using such a route.
+ * Marks a `NavRoute` as an overlay even when [NavDestination.overlay] is `false`.
  */
+@Deprecated("Set overlay = true on @NavDestination instead. Overlay will be removed in the next version.")
 public interface Overlay

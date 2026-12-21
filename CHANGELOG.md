@@ -3,6 +3,12 @@ Change Log
 
 ## UNRELEASED
 
+### Codegen
+
+- `@NavDestination` now accepts `overlay = true` to generate an `OverlayDestination`.
+  The `Overlay` route marker is deprecated but still works in this release. Set the flag
+  before removing the marker from your routes. The marker will be removed in the next version.
+
 ## 0.40.0 (2026-11-17)
 
 - Update AGP to 9.5.1.
