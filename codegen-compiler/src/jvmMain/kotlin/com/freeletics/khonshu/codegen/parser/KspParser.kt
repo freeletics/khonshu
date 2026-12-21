@@ -17,6 +17,7 @@ import com.freeletics.khonshu.codegen.util.simpleNavHost
 import com.freeletics.khonshu.codegen.util.simpleNavHostLambda
 import com.freeletics.khonshu.codegen.util.simpleNavHostParameterized
 import com.freeletics.khonshu.codegen.util.stateMachineFactory
+import com.google.devtools.ksp.isAnnotationPresent
 import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.symbol.KSAnnotation
 import com.google.devtools.ksp.symbol.KSClassDeclaration
@@ -30,9 +31,11 @@ import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeVariableName
+import com.squareup.kotlinpoet.ksp.toAnnotationSpec
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import com.squareup.kotlinpoet.ksp.toTypeParameterResolver
+import dev.zacsweers.metro.Qualifier
 import org.jetbrains.annotations.VisibleForTesting
 
 internal fun KSFunctionDeclaration.toDestinationData(
@@ -217,10 +220,15 @@ private fun KSFunctionDeclaration.getInjectedParameters(vararg exclude: TypeName
 }
 
 private fun KSValueParameter.toComposableParameter(condition: (TypeName) -> Boolean): ComposableParameter? {
-    return type.toTypeName()
-        .functionToLambda()
-        .takeIf(condition)
-        ?.let { ComposableParameter(name!!.asString(), it) }
+    val typeName = type.toTypeName().functionToLambda().takeIf(condition) ?: return null
+    return ComposableParameter(
+        name = name!!.asString(),
+        typeName = typeName,
+        qualifiers = annotations
+            .filter { it.annotationType.resolve().declaration.isAnnotationPresent(Qualifier::class) }
+            .map { it.toAnnotationSpec() }
+            .toList(),
+    )
 }
 
 private fun KSFunctionDeclaration.navHostParameter(logger: KSPLogger): ComposableParameter? {
