@@ -1,12 +1,9 @@
 package com.freeletics.khonshu.codegen.internal
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.internal.DestinationId
 import com.freeletics.khonshu.navigation.internal.StackEntry
 import com.freeletics.khonshu.navigation.internal.StackSnapshot
-import com.freeletics.khonshu.navigation.internal.destinationId
 import kotlin.reflect.KClass
 
 @InternalCodegenApi
@@ -15,9 +12,8 @@ public interface DestinationGraphProvider<R : BaseRoute, T> {
 }
 
 /**
- * Creates a [ViewModel] for the given [destinationId]. The `ViewModel.Factory` will use [parentScope]
- * to lookup a parent graph instance. That graph will then be passed to the given [factory]
- * together with a [SavedStateHandle] and the passed in [destinationId].
+ * Returns the graph stored for [entry], or creates it by passing the host graph for [parentScope]
+ * to [factory].
  *
  * To be used in generated code.
  */
@@ -35,9 +31,8 @@ public inline fun <reified C : Any, PC : Any, R : BaseRoute> getGraph(
 }
 
 /**
- * Creates a [ViewModel] for the given [destinationId]. The `ViewModel.Factory` will use [parentScope]
- * to lookup a parent graph instance. That graph will then be passed to the given [factory]
- * together with a [SavedStateHandle] and the passed in [destinationId].
+ * Returns the graph stored for [entry], or creates it by passing the destination graph for the
+ * parent route [parentScope] to [factory].
  *
  * To be used in generated code.
  */

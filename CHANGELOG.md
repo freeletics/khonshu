@@ -3,6 +3,11 @@ Change Log
 
 ## UNRELEASED
 
+### Codegen
+
+- **Breaking**: Generated destination graphs no longer provide `SavedStateHandle`. Inject
+  `StackEntryState` with the same `@ForScope` qualifier instead. Host graphs are unchanged.
+
 ## 0.40.0 (2026-11-17)
 
 - Update AGP to 9.5.1.

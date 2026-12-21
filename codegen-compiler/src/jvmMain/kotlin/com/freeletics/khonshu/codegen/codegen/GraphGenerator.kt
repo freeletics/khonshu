@@ -140,17 +140,6 @@ internal class GraphGenerator(
                 .build()
             add(
                 providesFunction(
-                    "provideSavedStateHandle",
-                    savedStateHandle,
-                    parameters = listOf(stackEntryParam),
-                    codeBlock = CodeBlock.builder()
-                        .addStatement("return stackEntry.savedStateHandle")
-                        .build(),
-                    annotations = listOf(forScope(data.scope)),
-                ),
-            )
-            add(
-                providesFunction(
                     "provideRoute",
                     data.navigation.asClassName(),
                     parameters = listOf(stackEntryParam),

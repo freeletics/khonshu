@@ -1,6 +1,5 @@
 package com.freeletics.khonshu.navigation
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.savedstate.SavedState
 import androidx.savedstate.SavedStateWriter
 import androidx.savedstate.putKotlinSerializable
@@ -8,7 +7,6 @@ import androidx.savedstate.read
 import androidx.savedstate.savedState
 import androidx.savedstate.serialization.decodeFromSavedState
 import androidx.savedstate.serialization.serializers.SavedStateSerializer
-import com.freeletics.khonshu.navigation.internal.InternalNavigationApi
 import kotlin.collections.getOrPut
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -90,28 +88,6 @@ public class StackEntryState(initialState: Map<String, Any?>) {
         return latestValue
     }
 
-    @InternalNavigationApi
-    public fun savedStateHandle(): SavedStateHandle {
-        return when (val current = values[KEY_SAVED_STATE_HANDLE]) {
-            is SavedStateHandle -> current
-            is SavedState -> {
-                val savedValues = current.read { toMap() }
-                // noinspection VisibleForTests
-                SavedStateHandle(savedValues).also {
-                    values[KEY_SAVED_STATE_HANDLE] = it
-                }
-            }
-            null -> {
-                // noinspection VisibleForTests
-                SavedStateHandle().also {
-                    values[KEY_SAVED_STATE_HANDLE] = it
-                }
-            }
-
-            else -> error("Unknown value $current for SavedStateHandle")
-        }
-    }
-
     internal fun saveState(): SavedState {
         return savedState {
             values.forEach { (key, value) ->
@@ -122,8 +98,6 @@ public class StackEntryState(initialState: Map<String, Any?>) {
     }
 }
 
-internal const val KEY_SAVED_STATE_HANDLE = "khonshu-internal-saved-state-handle"
-
 private fun <T : Any> SavedStateWriter.put(key: String, value: T?, serializer: KSerializer<T>?) {
     when (value) {
         null -> putNull(key)
@@ -133,10 +107,6 @@ private fun <T : Any> SavedStateWriter.put(key: String, value: T?, serializer: K
         is Double -> putDouble(key, value)
         is Float -> putFloat(key, value)
         is Boolean -> putBoolean(key, value)
-        is SavedStateHandle -> {
-            // noinspection RestrictedApi
-            putSavedState(key, value.savedStateProvider().saveState())
-        }
         else -> {
             if (!putPlatformValue(key, value)) {
                 val serializer = requireNotNull(serializer) { "Did not find serializer for $value" }

@@ -69,10 +69,9 @@ not be recreated together with the UI.
 A factory for the generated subgraph is automatically generated and contributed to
 the graph that uses `parentScope` as its own scope.
 
-For convenience purposes the generated graph will make the instance of `route` that was used to
-navigate to the screen and a `SavedStateHandle` available which can be injected to classes like
-the state machine to save state. When injecting the `SavedStateHandle` a `@ForScope(ExampleScope::class)`
-qualifier needs to be added.
+The generated destination graph provides the `route` used to navigate to the screen and a
+`StackEntryState` for saving state in that back stack entry. To inject `StackEntryState` into
+the state machine, qualify it with the route's scope, for example `@ForScope(ExampleRoute::class)`.
 
 
 ## NavDestination
@@ -122,7 +121,7 @@ for the other scopes. Internally this will cause the generated graph for the
 first screen to become the parent for the graphs of the other screens.
 
 This then allows injecting anything that is available in the scope of the first screen,
-including the `SavedStateHandle` and route of the initial/parent screen.
+including the `StackEntryState` and route of the initial/parent screen.
 
 
 ## Example
@@ -136,7 +135,7 @@ This is a minimal example of how using Khonshu's Codegen for a screen would look
 internal class ExampleStateMachine(
     val route: ExampleRoute, // inject the navigator route that was used to get to this screen
     @ForScope(ExampleRoute::class)
-    val savedStateHandle: SavedStateHandle, // a saved state handle tied to this screen
+    val stackEntryState: StackEntryState,
     val repository: ExampleRepository, // a repository that was provided somewhere in the app
     val navigator: ExampleNavigator,
 ) : StateMachine<ExampleState, ExampleAction> {
