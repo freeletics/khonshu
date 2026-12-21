@@ -1,6 +1,5 @@
 package com.freeletics.khonshu.navigation.internal
 
-import com.freeletics.khonshu.navigation.test.SimpleRoot
 import com.freeletics.khonshu.navigation.test.SimpleRoute
 import com.freeletics.khonshu.navigation.test.TestStackEntryFactory
 import com.freeletics.khonshu.navigation.test.simpleRouteDestination
@@ -21,17 +20,5 @@ internal class StackEntryTest {
     fun `StackEntry destinationId matches destination's id`() {
         val entry = factory.create(StackEntry.Id("a"), SimpleRoute(0))
         assertThat(entry.destinationId).isEqualTo(simpleRouteDestination.id)
-    }
-
-    @Test
-    fun `StackEntry with a NavRoute is removable`() {
-        val entry = factory.create(StackEntry.Id("a"), SimpleRoute(0))
-        assertThat(entry.removable).isTrue()
-    }
-
-    @Test
-    fun `StackEntry with a NavRoot is not removable`() {
-        val entry = factory.create(StackEntry.Id("a"), SimpleRoot(0))
-        assertThat(entry.removable).isFalse()
     }
 }

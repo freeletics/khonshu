@@ -95,6 +95,38 @@ internal class AllSuperTypesTest {
     }
 
     @Test
+    fun `type aliases are followed when type parameters are not resolved`() {
+        kspCompilation(
+            """
+            package com.freeletics.test
+
+            interface Route
+            typealias OldRoute = Route
+            typealias OlderRoute = OldRoute
+            class Implementation : OlderRoute
+
+            interface Base : Route
+            typealias OldBase = Base
+            class IndirectImplementation : OldBase
+            """.trimIndent(),
+            symbolProcessors = listOf(
+                simpleSymbolProcessor { resolver ->
+                    val route = ClassName("com.freeletics.test", "Route")
+                    resolver.getClassDeclarationByName("com.freeletics.test.Implementation")!!.also {
+                        assertThat(it.allSuperTypes(false).toList()).contains(route)
+                    }
+                    resolver.getClassDeclarationByName("com.freeletics.test.IndirectImplementation")!!.also {
+                        assertThat(it.allSuperTypes(false).toList())
+                            .containsAtLeast(ClassName("com.freeletics.test", "Base"), route)
+                    }
+                },
+            ),
+        ).compile {
+            assertThat(it.exitCode).isEqualTo(ExitCode.OK)
+        }
+    }
+
+    @Test
     fun `type parameters are resolved for external classes`() {
         kspCompilation(
             """

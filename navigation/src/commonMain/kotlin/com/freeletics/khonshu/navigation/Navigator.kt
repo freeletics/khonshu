@@ -22,10 +22,10 @@ public interface Navigator {
     public fun navigateBack()
 
     /**
-     * Removes all entries from the backstack until [T]. If [inclusive] is
-     * `true` [T] itself will also be removed.
+     * Pops back to the last entry of type [T]. If [inclusive] is `true`, also removes
+     * that entry. The root of the back stack cannot be removed.
      */
-    public fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean = false)
+    public fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean = false)
 
     /**
      * Show the existing back stack for [root] or create a new back stack if none exists. If an existing back stack
@@ -34,7 +34,7 @@ public interface Navigator {
      *
      * The back stack that is shown at the time of calling this method will not back stack will not be modified.
      */
-    public fun switchBackStack(root: NavRoot)
+    public fun switchBackStack(root: NavRoute)
 
     /**
      * Show [root] as the current destination. If there already is a back stack for [root], regardless of whether
@@ -43,7 +43,7 @@ public interface Navigator {
      * The back stack that is shown at the time of calling this method, if it isn't the back stack of [root],
      * will not back stack will not be modified.
      */
-    public fun showRoot(root: NavRoot)
+    public fun showRoot(root: NavRoute)
 
     /**
      * Remove all back stacks and create a new back stack with the given [root].
@@ -51,7 +51,7 @@ public interface Navigator {
      * This should only be used when changing the start destination of the app. For all other cases [showRoot] should
      * be used.
      */
-    public fun replaceAllBackStacks(root: NavRoot)
+    public fun replaceAllBackStacks(root: NavRoute)
 
     @InternalNavigationApi
     public fun getTopEntryFor(destinationId: DestinationId<*>): StackEntry<*>
@@ -61,8 +61,8 @@ public interface Navigator {
 
     public companion object {
         /**
-         * Removes all entries from the backstack until [T]. If [inclusive] is
-         * `true` [T] itself will also be removed.
+         * Pops back to the last entry of type [T]. If [inclusive] is `true`, also removes
+         * that entry. The root of the back stack cannot be removed.
          */
         public inline fun <reified T : NavRoute> Navigator.navigateBackTo(inclusive: Boolean = false) {
             navigateBackTo(T::class, inclusive)

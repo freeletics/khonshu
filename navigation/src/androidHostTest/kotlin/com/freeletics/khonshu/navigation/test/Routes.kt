@@ -2,7 +2,6 @@ package com.freeletics.khonshu.navigation.test
 
 import android.content.Context
 import android.content.Intent
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.activity.ExternalActivityRoute
 import com.freeletics.khonshu.navigation.activity.InternalActivityRoute
@@ -34,11 +33,11 @@ internal class DeepLinkRoute(
 
 @Poko
 @Serializable
-internal class SimpleRoot(val number: Int) : NavRoot
+internal class SimpleRoot(val number: Int) : NavRoute
 
 @Poko
 @Serializable
-internal class OtherRoot(val number: Int) : NavRoot
+internal class OtherRoot(val number: Int) : NavRoute
 
 @Poko
 @Serializable

@@ -19,7 +19,7 @@ import kotlinx.serialization.serializer
  * [NavigationResultRequest.results].
  */
 @Suppress("ktlint:standard:max-line-length")
-public inline fun <reified T : BaseRoute, reified O : Any> Navigator.registerForNavigationResult(): NavigationResultRequest<O> {
+public inline fun <reified T : NavRoute, reified O : Any> Navigator.registerForNavigationResult(): NavigationResultRequest<O> {
     return registerForNavigationResult(
         id = DestinationId(T::class),
         resultType = O::class.qualifiedName!!,
@@ -28,7 +28,7 @@ public inline fun <reified T : BaseRoute, reified O : Any> Navigator.registerFor
 }
 
 @PublishedApi
-internal fun <T : BaseRoute, O> Navigator.registerForNavigationResult(
+internal fun <T : NavRoute, O> Navigator.registerForNavigationResult(
     id: DestinationId<T>,
     resultType: String,
     serializer: KSerializer<O>,

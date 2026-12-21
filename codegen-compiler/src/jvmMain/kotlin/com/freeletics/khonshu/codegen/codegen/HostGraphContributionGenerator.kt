@@ -8,7 +8,7 @@ import com.freeletics.khonshu.codegen.util.createHostNavigator
 import com.freeletics.khonshu.codegen.util.forScope
 import com.freeletics.khonshu.codegen.util.hostNavigator
 import com.freeletics.khonshu.codegen.util.internalNavigatorApi
-import com.freeletics.khonshu.codegen.util.navRoot
+import com.freeletics.khonshu.codegen.util.navRoute
 import com.freeletics.khonshu.codegen.util.navigationDestination
 import com.freeletics.khonshu.codegen.util.optIn
 import com.freeletics.khonshu.codegen.util.provides
@@ -38,7 +38,7 @@ internal class HostGraphContributionGenerator(
             .addAnnotation(provides())
             .addAnnotation(singleIn(data.scope))
             .addAnnotation(optIn(internalNavigatorApi))
-            .addParameter("startRoot", navRoot)
+            .addParameter("startRoot", navRoute)
             .addParameter(
                 ParameterSpec.builder("savedStateHandle", savedStateHandle).addAnnotation(forScope(data.scope)).build(),
             )

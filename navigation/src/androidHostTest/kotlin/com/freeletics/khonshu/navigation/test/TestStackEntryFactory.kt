@@ -1,7 +1,7 @@
 package com.freeletics.khonshu.navigation.test
 
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.NavDestination
+import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.StackEntryState
 import com.freeletics.khonshu.navigation.internal.StackEntry
 import com.freeletics.khonshu.navigation.internal.StackEntryStore
@@ -15,12 +15,12 @@ internal class TestStackEntryFactory {
 
     val closedEntries = mutableListOf<StackEntry.Id>()
 
-    fun <T : BaseRoute> create(route: T): StackEntry<T> {
+    fun <T : NavRoute> create(route: T): StackEntry<T> {
         return create(StackEntry.Id((nextId++).toString()), route)
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun <T : BaseRoute> create(id: StackEntry.Id, route: T): StackEntry<T> {
+    fun <T : NavRoute> create(id: StackEntry.Id, route: T): StackEntry<T> {
         val destination = destinations.find { it.id == route.destinationId } as NavDestination<T>
         val handle = handles.getOrPut(id) { StackEntryState() }
         val store = stores.getOrPut(id) { StackEntryStore { closedEntries.add(id) } }

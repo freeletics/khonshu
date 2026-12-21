@@ -1,9 +1,6 @@
 package com.freeletics.khonshu.navigation.deeplinks
 
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.HostNavigator
-import com.freeletics.khonshu.navigation.NavRoot
-import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.internal.destinationId
 
 /**
@@ -21,31 +18,26 @@ public fun HostNavigator.handleDeepLink(
     if (launchInfo.uri != null) {
         val deepLink = deepLinkHandlers.createDeepLinkIfMatching(launchInfo.uri, deepLinkPrefixes)
         if (deepLink != null) {
-            return handleDeepLink(deepLink.routes)
+            return handleDeepLink(deepLink)
         }
     }
 
     return false
 }
 
-private fun HostNavigator.handleDeepLink(deepLinkRoutes: List<BaseRoute>): Boolean {
+private fun HostNavigator.handleDeepLink(deepLink: DeepLink): Boolean {
     val root = startRoot
+    val linkRoot = deepLink.root
+    require(linkRoot?.destinationId != root.destinationId) {
+        "$linkRoot is the start root which is not allowed to be part of a deep link because it will always be " +
+            "on the back stack"
+    }
     navigate {
         showRoot(root)
-
-        deepLinkRoutes.forEachIndexed { index, route ->
-            when (route) {
-                is NavRoot -> {
-                    require(index == 0) { "NavRoot can only be the first element of a deep link" }
-                    require(route.destinationId != root.destinationId) {
-                        "$route is the start root which is not allowed to be part of a deep " +
-                            "link because it will always be on the back stack"
-                    }
-                    showRoot(route)
-                }
-                is NavRoute -> navigateTo(route)
-            }
+        if (linkRoot != null) {
+            showRoot(linkRoot)
         }
+        deepLink.routes.forEach { navigateTo(it) }
     }
 
     return true

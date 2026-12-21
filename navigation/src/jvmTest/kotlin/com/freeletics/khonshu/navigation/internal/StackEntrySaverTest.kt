@@ -1,34 +1,23 @@
 package com.freeletics.khonshu.navigation.internal
 
 import androidx.compose.runtime.saveable.SaverScope
-import androidx.savedstate.serialization.SavedStateConfiguration
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.ScreenDestination
 import com.freeletics.khonshu.navigation.StackEntryState
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.modules.SerializersModule
-import kotlinx.serialization.modules.polymorphic
-import kotlinx.serialization.modules.subclass
 import org.junit.Test
 
 @OptIn(InternalNavigationTestingApi::class, InternalNavigationCodegenApi::class)
 class StackEntrySaverTest {
-    private val savedStateConfiguration = SavedStateConfiguration {
-        serializersModule = SerializersModule {
-            polymorphic(BaseRoute::class) {
-                subclass(TestRoute::class)
-            }
-        }
-    }
+    private val savedStateConfiguration = SavedStateConfiguration(setOf(ScreenDestination<TestRoute> {}))
 
     private val saver = StackEntry.Saver(
         createRestoredEntry = { route, id, state ->
             StackEntry(
                 id = id,
                 route = route,
-                destination = ScreenDestination<BaseRoute> {},
+                destination = ScreenDestination<NavRoute> {},
                 state = state,
                 store = StackEntryStore {},
             )
@@ -43,7 +32,7 @@ class StackEntrySaverTest {
         val entry = StackEntry(
             id = StackEntry.Id("test-id"),
             route = TestRoute(42),
-            destination = ScreenDestination<BaseRoute> {},
+            destination = ScreenDestination<NavRoute> {},
             state = state,
             store = StackEntryStore {},
         )

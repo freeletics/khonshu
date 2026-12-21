@@ -1,7 +1,7 @@
 package com.freeletics.khonshu.navigation.internal
 
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.NavDestination
+import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.StackEntryState
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -17,11 +17,11 @@ internal class StackEntryFactory(
         storeHolder: StackEntryStoreHolder,
     ) : this(destinations.toList(), storeHolder)
 
-    fun <T : BaseRoute> create(route: T): StackEntry<T> {
+    fun <T : NavRoute> create(route: T): StackEntry<T> {
         return create(route, idGenerator(), StackEntryState())
     }
 
-    fun <T : BaseRoute> create(route: T, id: StackEntry.Id, savedStateHandle: StackEntryState): StackEntry<T> {
+    fun <T : NavRoute> create(route: T, id: StackEntry.Id, savedStateHandle: StackEntryState): StackEntry<T> {
         @Suppress("UNCHECKED_CAST")
         val destination = destinations.find { it.id == route.destinationId } as NavDestination<T>
         return StackEntry(id, route, destination, savedStateHandle, storeHolder.provideStore(id))

@@ -12,7 +12,7 @@ import kotlinx.serialization.serializer
 /**
  * A destination that can be navigated to. See `NavHost` for how to configure a `NavGraph` with it.
  */
-public sealed class NavDestination<Route : BaseRoute> {
+public sealed class NavDestination<Route : NavRoute> {
     internal abstract val id: DestinationId<Route>
     internal abstract val serializer: KSerializer<Route>
     internal abstract val parent: DestinationId<*>?
@@ -26,7 +26,7 @@ public sealed class NavDestination<Route : BaseRoute> {
  * navigated to using an instance of [Route].
  */
 @Suppress("FunctionName")
-public inline fun <reified Route : BaseRoute> ScreenDestination(
+public inline fun <reified Route : NavRoute> ScreenDestination(
     noinline content: @Composable (Route) -> Unit,
 ): NavDestination<Route> = ScreenDestination(DestinationId(Route::class), serializer<Route>(), null, null) { _, entry ->
     content(entry.route)
@@ -34,7 +34,7 @@ public inline fun <reified Route : BaseRoute> ScreenDestination(
 
 @InternalNavigationCodegenApi
 @Suppress("FunctionName")
-public inline fun <reified Route : BaseRoute> ScreenDestination(
+public inline fun <reified Route : NavRoute> ScreenDestination(
     extra: Any,
     noinline content: @Composable (StackSnapshot, StackEntry<Route>) -> Unit,
 ): NavDestination<Route> = ScreenDestination(DestinationId(Route::class), serializer<Route>(), null, extra, content)
@@ -42,7 +42,7 @@ public inline fun <reified Route : BaseRoute> ScreenDestination(
 @InternalNavigationCodegenApi
 @Suppress("FunctionName")
 @JvmName("ScreenWithParentDestination")
-public inline fun <reified Route : BaseRoute, reified ParentRoute : BaseRoute> ScreenDestination(
+public inline fun <reified Route : NavRoute, reified ParentRoute : NavRoute> ScreenDestination(
     extra: Any,
     noinline content: @Composable (StackSnapshot, StackEntry<Route>) -> Unit,
 ): NavDestination<Route> = ScreenDestination(
@@ -54,7 +54,7 @@ public inline fun <reified Route : BaseRoute, reified ParentRoute : BaseRoute> S
 )
 
 @PublishedApi
-internal class ScreenDestination<Route : BaseRoute>(
+internal class ScreenDestination<Route : NavRoute>(
     override val id: DestinationId<Route>,
     override val serializer: KSerializer<Route>,
     override val parent: DestinationId<*>?,
@@ -87,7 +87,7 @@ public inline fun <reified Route : NavRoute> OverlayDestination(
 @InternalNavigationCodegenApi
 @Suppress("FunctionName")
 @JvmName("OverlayWithParentDestination")
-public inline fun <reified Route : NavRoute, reified ParentRoute : BaseRoute> OverlayDestination(
+public inline fun <reified Route : NavRoute, reified ParentRoute : NavRoute> OverlayDestination(
     extra: Any,
     noinline content: @Composable (StackSnapshot, StackEntry<Route>) -> Unit,
 ): NavDestination<Route> = OverlayDestination(

@@ -18,23 +18,23 @@ internal data object BackEvent : TestEvent
 
 @Poko
 internal class BackToEvent(
-    private val popUpTo: KClass<out BaseRoute>,
+    private val popUpTo: KClass<out NavRoute>,
     private val inclusive: Boolean,
 ) : TestEvent
 
 @Poko
 internal class SwitchBackStackEvent(
-    private val root: NavRoot,
+    private val root: NavRoute,
 ) : TestEvent
 
 @Poko
 internal class ShowRootEvent(
-    private val root: NavRoot,
+    private val root: NavRoute,
 ) : TestEvent
 
 @Poko
 internal class ReplaceAllBackStacksEvent(
-    private val root: NavRoot,
+    private val root: NavRoute,
 ) : TestEvent
 
 @Poko

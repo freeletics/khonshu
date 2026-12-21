@@ -3,6 +3,39 @@ Change Log
 
 ## UNRELEASED
 
+### Navigation
+
+- Deprecated `NavRoot` and `BaseRoute`, they will be removed in a future release. `NavRoute`
+  replaces both of them: any route can be the root of a back stack or be pushed onto one. All
+  APIs that took a `NavRoot` or `BaseRoute`, including `showRoot`, `switchBackStack`,
+  `replaceAllBackStacks`, `navigateBackTo`, `rememberHostNavigator`, `NavHost`, `DeepLink(root)`
+  and both parameters of the destination changed callback, now take a `NavRoute`. `NavRoot` and
+  `BaseRoute` are kept as deprecated type aliases of `NavRoute` so that Kotlin source code keeps
+  compiling while migrating. See the
+  [migration guide](https://freeletics.github.io/khonshu/navigation/migration-nav-route/) for the
+  steps and the behavior changes to check.
+- **Breaking:** Type aliases only exist in Kotlin source code. The `NavRoot` and `BaseRoute`
+  classes are gone from the compiled artifacts and the signatures that used them changed, so
+  the app and all libraries that use Khonshu need to be recompiled against this version.
+- **Breaking:** `is NavRoot` is now the same as `is NavRoute` and no longer distinguishes the root
+  of a back stack from other routes. A check like this and a `when` with branches for both
+  `NavRoot` and `NavRoute` still compile, but only produce warnings and don't work as before.
+- **Breaking:** The first entry of a back stack is now what is protected from being popped, instead
+  of entries with a `NavRoot` route. A route that is shown as an overlay can't be the root of a
+  back stack, `showRoot`, `switchBackStack`, `replaceAllBackStacks`, the start destination and
+  `DeepLink(root)` throw an `IllegalArgumentException` for it.
+
+### Navigation Testing
+
+- `TestHostNavigator` and the `awaitSwitchBackStack`, `awaitShowRoot` and
+  `awaitReplaceAllBackStacks` events of its test turbine use `NavRoute` instead of `NavRoot`.
+
+### Codegen
+
+- `@NavDestination(route = ...)`, the start destination of generated hosts and the destination
+  changed callback of `SimpleNavHost` use `NavRoute`. Parent routes and `navHost` parameters that
+  still use `NavRoot` and `BaseRoute` keep working.
+
 ## 0.40.0 (2026-11-17)
 
 - Update AGP to 9.5.1.

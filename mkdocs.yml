@@ -28,6 +28,7 @@ nav:
       - navigation/deeplinks.md
       - navigation/testing.md
       - navigation/migration-destination-navigator2.md
+      - navigation/migration-nav-route.md
       - 'API':
           - 'Runtime': navigation/API/runtime/index.html
           - 'Testing': navigation/API/testing/index.html

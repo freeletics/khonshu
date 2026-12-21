@@ -1,6 +1,6 @@
 package com.freeletics.khonshu.navigation.internal
 
-import com.freeletics.khonshu.navigation.NavRoot
+import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.test.OtherRoot
 import com.freeletics.khonshu.navigation.test.OtherRoute
 import com.freeletics.khonshu.navigation.test.SimpleRoot
@@ -21,7 +21,7 @@ internal class MultiStackTest {
     private val factory = TestStackEntryFactory()
     private val removed get() = factory.closedEntries
 
-    private fun stack(root: NavRoot): Stack {
+    private fun stack(root: NavRoute): Stack {
         return Stack.createWith(root, factory::create)
     }
 

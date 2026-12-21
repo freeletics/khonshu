@@ -1,7 +1,7 @@
 package com.freeletics.sample.newroot.nav
 
-import com.freeletics.khonshu.navigation.NavRoot
+import com.freeletics.khonshu.navigation.NavRoute
 import kotlinx.serialization.Serializable
 
 @Serializable
-object NewRootRoute : NavRoot
+object NewRootRoute : NavRoute

@@ -2,7 +2,7 @@ package com.freeletics.khonshu.codegen.internal
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.freeletics.khonshu.navigation.BaseRoute
+import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.internal.DestinationId
 import com.freeletics.khonshu.navigation.internal.StackEntry
 import com.freeletics.khonshu.navigation.internal.StackSnapshot
@@ -10,7 +10,7 @@ import com.freeletics.khonshu.navigation.internal.destinationId
 import kotlin.reflect.KClass
 
 @InternalCodegenApi
-public interface DestinationGraphProvider<R : BaseRoute, T> {
+public interface DestinationGraphProvider<R : NavRoute, T> {
     public fun provide(entry: StackEntry<R>, snapshot: StackSnapshot, provider: HostGraphProvider): T
 }
 
@@ -22,7 +22,7 @@ public interface DestinationGraphProvider<R : BaseRoute, T> {
  * To be used in generated code.
  */
 @InternalCodegenApi
-public inline fun <reified C : Any, PC : Any, R : BaseRoute> getGraph(
+public inline fun <reified C : Any, PC : Any, R : NavRoute> getGraph(
     entry: StackEntry<R>,
     hostGraphProvider: HostGraphProvider,
     parentScope: KClass<*>,
@@ -42,7 +42,7 @@ public inline fun <reified C : Any, PC : Any, R : BaseRoute> getGraph(
  * To be used in generated code.
  */
 @InternalCodegenApi
-public inline fun <reified C : Any, PC : Any, R : BaseRoute, PR : BaseRoute> getGraphFromParentRoute(
+public inline fun <reified C : Any, PC : Any, R : NavRoute, PR : NavRoute> getGraphFromParentRoute(
     entry: StackEntry<R>,
     snapshot: StackSnapshot,
     hostGraphProvider: HostGraphProvider,

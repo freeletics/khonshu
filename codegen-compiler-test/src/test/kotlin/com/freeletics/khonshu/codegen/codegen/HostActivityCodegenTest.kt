@@ -50,7 +50,7 @@ internal class HostActivityCodegenTest {
             import androidx.compose.ui.Modifier
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.parent.TestParentScope
 
             @NavHostActivity(
@@ -95,7 +95,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -171,7 +171,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)
@@ -255,7 +255,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
 
             @NavHostActivity(
               scope = TestScreen::class,
@@ -298,7 +298,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -374,7 +374,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)
@@ -475,7 +475,7 @@ internal class HostActivityCodegenTest {
             import androidx.compose.ui.Modifier
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.other.TestClass2
             import com.test.parent.TestParentScope
 
@@ -525,7 +525,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -613,7 +613,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)
@@ -704,7 +704,7 @@ internal class HostActivityCodegenTest {
             import androidx.compose.ui.Modifier
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.parent.TestParentScope
 
             @NavHostActivity(
@@ -747,7 +747,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -821,7 +821,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)
@@ -899,7 +899,7 @@ internal class HostActivityCodegenTest {
             import androidx.compose.ui.Modifier
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.parent.TestParentScope
 
             @NavHostActivity(
@@ -943,7 +943,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -1019,7 +1019,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)
@@ -1100,8 +1100,7 @@ internal class HostActivityCodegenTest {
             import androidx.compose.ui.Modifier
             import com.freeletics.khonshu.codegen.NavHostActivity
             import com.freeletics.khonshu.codegen.SimpleNavHost
-            import com.freeletics.khonshu.navigation.BaseRoute
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.parent.TestParentScope
 
             @NavHostActivity(
@@ -1115,7 +1114,7 @@ internal class HostActivityCodegenTest {
             public fun Test(
               state: TestState,
               sendAction: (TestAction) -> Unit,
-              navHost: @Composable (Modifier, ((NavRoot, BaseRoute) -> Unit)?) -> Unit,
+              navHost: @Composable (Modifier, ((NavRoute, NavRoute) -> Unit)?) -> Unit,
             ) {
                 navHost(Modifier)  { _, _ -> }
             }
@@ -1146,7 +1145,7 @@ internal class HostActivityCodegenTest {
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
-            import com.freeletics.khonshu.navigation.NavRoot
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
             import com.freeletics.khonshu.navigation.createHostNavigator
             import com.freeletics.khonshu.navigation.deeplinks.LaunchInfo
@@ -1222,7 +1221,7 @@ internal class HostActivityCodegenTest {
               @SingleIn(TestScreen::class)
               @OptIn(InternalNavigationCodegenApi::class)
               public fun provideHostNavigator(
-                startRoot: NavRoot,
+                startRoot: NavRoute,
                 @ForScope(TestScreen::class) savedStateHandle: SavedStateHandle,
                 destinations: Set<NavDestination<*>>,
               ): HostNavigator = createHostNavigator(startRoot, destinations, savedStateHandle)

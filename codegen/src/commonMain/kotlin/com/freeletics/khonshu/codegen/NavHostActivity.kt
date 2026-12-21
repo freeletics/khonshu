@@ -2,8 +2,7 @@ package com.freeletics.khonshu.codegen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.freeletics.khonshu.navigation.BaseRoute
-import com.freeletics.khonshu.navigation.NavRoot
+import com.freeletics.khonshu.navigation.NavRoute
 import dev.zacsweers.metro.AppScope
 import kotlin.reflect.KClass
 
@@ -34,4 +33,4 @@ public annotation class NavHostActivity(
  * - [Modifier]: passed to `NavHost`
  * - an optional destination changed callback
  */
-public typealias SimpleNavHost = @Composable (Modifier, ((NavRoot, BaseRoute) -> Unit)?) -> Unit
+public typealias SimpleNavHost = @Composable (Modifier, ((NavRoute, NavRoute) -> Unit)?) -> Unit

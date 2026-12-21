@@ -6,14 +6,12 @@ import androidx.savedstate.SavedState
 import androidx.savedstate.read
 import androidx.savedstate.savedState
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.freeletics.khonshu.navigation.BaseRoute
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.StackEntryState
 
 internal class Stack private constructor(
     initialStack: List<StackEntry<*>>,
-    private val createEntry: (BaseRoute) -> StackEntry<*>,
+    private val createEntry: (NavRoute) -> StackEntry<*>,
 ) {
     private val stack = ArrayDeque<StackEntry<*>>(20).also {
         it.addAll(initialStack)
@@ -21,14 +19,13 @@ internal class Stack private constructor(
 
     val id: DestinationId<*> get() = rootEntry.destinationId
 
-    @Suppress("UNCHECKED_CAST")
-    val rootEntry: StackEntry<NavRoot> get() = stack.first() as StackEntry<NavRoot>
+    val rootEntry: StackEntry<*> get() = stack.first()
 
-    val isAtRoot: Boolean get() = !stack.last().removable
+    val isAtRoot: Boolean get() = stack.size == 1
 
     val currentEntry: StackEntry<*> get() = stack.last()
 
-    fun snapshot(startStackRootEntry: StackEntry<out NavRoot>): StackSnapshot {
+    fun snapshot(startStackRootEntry: StackEntry<*>): StackSnapshot {
         return StackSnapshot(stack.toList(), startStackRootEntry)
     }
 
@@ -44,39 +41,38 @@ internal class Stack private constructor(
     }
 
     fun pop() {
-        check(stack.last().removable) { "Can't pop the root of the back stack" }
-        popInternal()
-    }
-
-    private fun popInternal() {
+        check(!isAtRoot) { "Can't pop the root of the back stack" }
         val entry = stack.removeLast()
         entry.close()
     }
 
     fun popUpTo(destinationId: DestinationId<*>, isInclusive: Boolean) {
         while (stack.last().destinationId != destinationId) {
-            check(stack.last().removable) { "Route ${destinationId.route} not found on back stack" }
-            popInternal()
+            check(!isAtRoot) { "Route ${destinationId.route} not found on back stack" }
+            pop()
         }
 
         if (isInclusive) {
-            // using pop here to get the default removable check
             pop()
         }
     }
 
     fun clear() {
-        while (stack.last().removable) {
-            popInternal()
+        while (!isAtRoot) {
+            pop()
         }
     }
 
     companion object {
         fun createWith(
-            root: NavRoot,
-            createEntry: (BaseRoute) -> StackEntry<*>,
+            root: NavRoute,
+            createEntry: (NavRoute) -> StackEntry<*>,
         ): Stack {
             val rootEntry = createEntry(root)
+            if (rootEntry.isOverlay) {
+                rootEntry.close()
+                throw IllegalArgumentException("An overlay cannot be the root of a back stack: $root")
+            }
             return Stack(listOf(rootEntry), createEntry)
         }
 
@@ -84,8 +80,8 @@ internal class Stack private constructor(
     }
 
     class Saver(
-        private val createEntry: (BaseRoute) -> StackEntry<*>,
-        createRestoredEntry: (BaseRoute, StackEntry.Id, StackEntryState) -> StackEntry<*>,
+        private val createEntry: (NavRoute) -> StackEntry<*>,
+        createRestoredEntry: (NavRoute, StackEntry.Id, StackEntryState) -> StackEntry<*>,
         savedStateConfiguration: SavedStateConfiguration,
     ) : ComposeSaver<Stack, SavedState> {
         private val entrySaver = StackEntry.Saver(createRestoredEntry, savedStateConfiguration)

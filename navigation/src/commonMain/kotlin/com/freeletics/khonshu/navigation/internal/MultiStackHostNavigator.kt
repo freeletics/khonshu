@@ -1,10 +1,8 @@
 package com.freeletics.khonshu.navigation.internal
 
 import androidx.compose.runtime.State
-import com.freeletics.khonshu.navigation.BaseRoute
 import com.freeletics.khonshu.navigation.DestinationNavigator2
 import com.freeletics.khonshu.navigation.HostNavigator
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import com.freeletics.khonshu.navigation.Navigator
 import kotlin.reflect.KClass
@@ -14,7 +12,7 @@ internal class MultiStackHostNavigator(
 ) : HostNavigator() {
     override val snapshot: State<StackSnapshot>
         get() = stack.snapshot
-    override val startRoot: NavRoot
+    override val startRoot: NavRoute
         get() = snapshot.value.startRoot.route
 
     override fun navigateTo(route: NavRoute) {
@@ -29,22 +27,22 @@ internal class MultiStackHostNavigator(
         stack.pop()
     }
 
-    override fun <T : BaseRoute> navigateBackTo(
+    override fun <T : NavRoute> navigateBackTo(
         popUpTo: KClass<T>,
         inclusive: Boolean,
     ) {
         stack.popUpTo(DestinationId(popUpTo), inclusive)
     }
 
-    override fun switchBackStack(root: NavRoot) {
+    override fun switchBackStack(root: NavRoute) {
         stack.switchStack(root, clearTargetStack = false)
     }
 
-    override fun showRoot(root: NavRoot) {
+    override fun showRoot(root: NavRoute) {
         stack.switchStack(root, clearTargetStack = true)
     }
 
-    override fun replaceAllBackStacks(root: NavRoot) {
+    override fun replaceAllBackStacks(root: NavRoute) {
         stack.replaceAll(root)
     }
 
@@ -89,7 +87,7 @@ internal class MultiStackHostNavigator(
             }
         }
 
-        override fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
+        override fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
             if (isCurrentDestination) {
                 hostNavigator.navigateBackTo(popUpTo, inclusive)
             }
@@ -133,19 +131,19 @@ internal class MultiStackHostNavigator(
             stack.pop(notify = false)
         }
 
-        override fun <T : BaseRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
+        override fun <T : NavRoute> navigateBackTo(popUpTo: KClass<T>, inclusive: Boolean) {
             stack.popUpTo(DestinationId(popUpTo), inclusive, notify = false)
         }
 
-        override fun switchBackStack(root: NavRoot) {
+        override fun switchBackStack(root: NavRoute) {
             stack.switchStack(root, clearTargetStack = false, notify = false)
         }
 
-        override fun showRoot(root: NavRoot) {
+        override fun showRoot(root: NavRoute) {
             stack.switchStack(root, clearTargetStack = true, notify = false)
         }
 
-        override fun replaceAllBackStacks(root: NavRoot) {
+        override fun replaceAllBackStacks(root: NavRoute) {
             stack.replaceAll(root, notify = false)
         }
 

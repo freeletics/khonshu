@@ -1,7 +1,5 @@
 package com.freeletics.khonshu.navigation.deeplinks
 
-import com.freeletics.khonshu.navigation.BaseRoute
-import com.freeletics.khonshu.navigation.NavRoot
 import com.freeletics.khonshu.navigation.NavRoute
 import dev.drewhamilton.poko.Poko
 
@@ -12,7 +10,7 @@ import dev.drewhamilton.poko.Poko
  */
 public fun DeepLink(
     routes: List<NavRoute>,
-): DeepLink = DeepLink(routes as List<BaseRoute>)
+): DeepLink = DeepLink(routes, null)
 
 /**
  * A deep link created with this will open the app and create a back stack with [root] on top
@@ -20,14 +18,15 @@ public fun DeepLink(
  * the given routes will be the visible screen, if none is provided `root` will be visible.
  */
 public fun DeepLink(
-    root: NavRoot,
+    root: NavRoute,
     routes: List<NavRoute> = emptyList(),
-): DeepLink = DeepLink(listOf<BaseRoute>(root) + routes)
+): DeepLink = DeepLink(routes, root)
 
 /**
  * Represents a link into the app.
  */
 @Poko
 public class DeepLink internal constructor(
-    internal val routes: List<BaseRoute>,
+    internal val routes: List<NavRoute>,
+    internal val root: NavRoute?,
 )
