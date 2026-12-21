@@ -24,4 +24,6 @@ dependencies {
     commonMainImplementation(projects.feature.screenWithResult.nav)
     commonMainImplementation(projects.feature.newRoot.implementation)
     commonMainImplementation(projects.feature.newRoot.nav)
+
+    commonTestImplementation(kotlin("test"))
 }

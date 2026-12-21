@@ -1,6 +1,7 @@
 package com.freeletics.khonshu.codegen.codegen
 
 import com.freeletics.khonshu.codegen.BaseData
+import com.freeletics.khonshu.codegen.util.bindingContainer
 import com.freeletics.khonshu.codegen.util.contributesTo
 import com.freeletics.khonshu.codegen.util.internalNavigatorApi
 import com.freeletics.khonshu.codegen.util.intoSet
@@ -9,8 +10,6 @@ import com.freeletics.khonshu.codegen.util.optIn
 import com.freeletics.khonshu.codegen.util.provides
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FunSpec
-import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
-import com.squareup.kotlinpoet.SET
 import com.squareup.kotlinpoet.TypeSpec
 
 internal class DestinationGraphContributionGenerator(
@@ -19,10 +18,10 @@ internal class DestinationGraphContributionGenerator(
     private val moduleClassName = ClassName("Khonshu${data.baseName}NavDestinationGraph")
 
     internal fun generate(): TypeSpec {
-        return TypeSpec.interfaceBuilder(moduleClassName)
+        return TypeSpec.objectBuilder(moduleClassName)
             .addAnnotation(optIn())
             .addAnnotation(contributesTo(data.navigation!!.destinationScope))
-            .addProperty("destinations", SET.parameterizedBy(navigationDestination))
+            .addAnnotation(bindingContainer())
             .addFunction(providesDestination())
             .build()
     }
