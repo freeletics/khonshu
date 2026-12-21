@@ -116,6 +116,20 @@ class DeeplinksManifestConfiguratorTest {
         assertThat(runTest()).contains("android:pathAdvancedPattern=\"/home/{0,1}\"")
     }
 
+    @Test
+    fun `variants below API 31 keep legacy path patterns`() = test(
+        tomlHeader +
+            """
+            [deepLinks.plans]
+            patterns = [ "{locale}/plans/{user_id}", "home/" ]
+            """.trimIndent(),
+    ) {
+        val manifest = runTest(minSdk = 30)
+        assertThat(manifest).contains("android:pathPattern=\"/.*/plans/.*\"")
+        assertThat(manifest).contains("android:pathPattern=\"/home/\"")
+        assertThat(manifest).doesNotContain("android:pathAdvancedPattern")
+    }
+
     private val deepLinkWithMultiplePlaceholders =
         """
         [deepLinks.user_profile]
@@ -472,11 +486,12 @@ private class TestScope(
         outputManifestFile = temporaryFolder.newFile("outputManifest")
     }
 
-    fun runTest(): String {
+    fun runTest(minSdk: Int = 31): String {
         configure(
             configFile,
             inputManifestFile,
             outputManifestFile,
+            minSdk,
         )
         return outputManifestFile.readText()
     }

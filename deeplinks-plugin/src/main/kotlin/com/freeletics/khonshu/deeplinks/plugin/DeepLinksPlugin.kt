@@ -44,8 +44,10 @@ public abstract class DeepLinksPlugin : Plugin<Project> {
         val androidComponents = project.extensions.getByType(AndroidComponentsExtension::class.java)
         androidComponents.onVariants { variant ->
             val name = "${variant.name}DeepLinksManifestConfigurator"
+            val minSdk = variant.minSdk.apiLevel
             val manifestUpdater = project.tasks.register(name, DeepLinksManifestConfiguratorTask::class.java) {
                 it.deepLinkDefinitionsFile.set(extension.deepLinkDefinitionsFile)
+                it.minSdk.set(minSdk)
             }
             variant.artifacts.use(manifestUpdater).wiredWithFiles(
                 DeepLinksManifestConfiguratorTask::mergedManifest,

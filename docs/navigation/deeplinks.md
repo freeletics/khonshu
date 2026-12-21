@@ -77,8 +77,10 @@ in the `AndroidManifest`. There is then a test helper that allows writing a unit
 to verify that the `toml` file and the defined `DeepLinkHandler` classes handle the same
 patterns and are not out of sync.
 
-Generated filters use `android:pathAdvancedPattern` (available from Android 12 / API 31).
-Placeholders match a non-empty path segment, and a final slash in a path is optional.
+For variants with `minSdk` 31 or higher, generated filters use `android:pathAdvancedPattern`:
+placeholders match a non-empty path segment, and a final slash is optional. Variants with a lower
+`minSdk` keep the legacy `android:pathPattern` on all devices, so Android still filters paths
+on versions below API 31.
 
 ```toml
 # define any global prefix like the deepLinkPrefixes passed to rememberHostNavigator
