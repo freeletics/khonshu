@@ -51,7 +51,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/home"
+                    android:pathAdvancedPattern="/home/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -61,7 +61,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/home"
+                    android:pathAdvancedPattern="/home/{0,1}"
                     />
             </intent-filter>
             post content
@@ -87,7 +87,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/plans"
+                    android:pathAdvancedPattern="/[^/]+/plans/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -97,12 +97,37 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/plans"
+                    android:pathAdvancedPattern="/[^/]+/plans/{0,1}"
                     />
             </intent-filter>
             post content
             """.trimIndent(),
         )
+    }
+
+    @Test
+    fun `deep link with trailing slash generates optional trailing slash`() = test(
+        tomlHeader +
+            """
+            [deepLinks.home]
+            patterns = [ "home/" ]
+            """.trimIndent(),
+    ) {
+        assertThat(runTest()).contains("android:pathAdvancedPattern=\"/home/{0,1}\"")
+    }
+
+    @Test
+    fun `variants below API 31 keep legacy path patterns`() = test(
+        tomlHeader +
+            """
+            [deepLinks.plans]
+            patterns = [ "{locale}/plans/{user_id}", "home/" ]
+            """.trimIndent(),
+    ) {
+        val manifest = runTest(minSdk = 30)
+        assertThat(manifest).contains("android:pathPattern=\"/.*/plans/.*\"")
+        assertThat(manifest).contains("android:pathPattern=\"/home/\"")
+        assertThat(manifest).doesNotContain("android:pathAdvancedPattern")
     }
 
     private val deepLinkWithMultiplePlaceholders =
@@ -124,7 +149,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/users/.*"
+                    android:pathAdvancedPattern="/[^/]+/users/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -134,7 +159,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/users/.*"
+                    android:pathAdvancedPattern="/[^/]+/users/[^/]+/{0,1}"
                     />
             </intent-filter>
             post content
@@ -161,12 +186,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -176,12 +201,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             post content
@@ -210,7 +235,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/plans/.*"
+                    android:pathAdvancedPattern="/[^/]+/plans/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -220,7 +245,7 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/plans/.*"
+                    android:pathAdvancedPattern="/[^/]+/plans/[^/]+/{0,1}"
                     />
             </intent-filter>
             post content
@@ -250,12 +275,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="xmpl.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="xmpl.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -265,12 +290,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="xmpl.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="xmpl.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             post content
@@ -299,32 +324,32 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/home"
+                    android:pathAdvancedPattern="/home/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/plans"
+                    android:pathAdvancedPattern="/[^/]+/plans/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/users/.*"
+                    android:pathAdvancedPattern="/[^/]+/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="www.example.com"
-                    android:pathPattern="/.*/plans/.*"
+                    android:pathAdvancedPattern="/[^/]+/plans/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -334,32 +359,32 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/home"
+                    android:pathAdvancedPattern="/home/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/plans"
+                    android:pathAdvancedPattern="/[^/]+/plans/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/users/.*"
+                    android:pathAdvancedPattern="/[^/]+/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="example.com"
-                    android:pathPattern="/.*/plans/.*"
+                    android:pathAdvancedPattern="/[^/]+/plans/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="true">
@@ -369,12 +394,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="https"
                     android:host="xmpl.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="https"
                     android:host="xmpl.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             <intent-filter android:autoVerify="false">
@@ -384,12 +409,12 @@ class DeeplinksManifestConfiguratorTest {
                 <data
                     android:scheme="exampleapp"
                     android:host="xmpl.com"
-                    android:pathPattern="/users/.*"
+                    android:pathAdvancedPattern="/users/[^/]+/{0,1}"
                     />
                 <data
                     android:scheme="exampleapp"
                     android:host="xmpl.com"
-                    android:pathPattern="/profiles/.*"
+                    android:pathAdvancedPattern="/profiles/[^/]+/{0,1}"
                     />
             </intent-filter>
             post content
@@ -461,11 +486,12 @@ private class TestScope(
         outputManifestFile = temporaryFolder.newFile("outputManifest")
     }
 
-    fun runTest(): String {
+    fun runTest(minSdk: Int = 31): String {
         configure(
             configFile,
             inputManifestFile,
             outputManifestFile,
+            minSdk,
         )
         return outputManifestFile.readText()
     }

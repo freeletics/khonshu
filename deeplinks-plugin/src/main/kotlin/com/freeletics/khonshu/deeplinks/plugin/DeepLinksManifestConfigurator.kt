@@ -10,11 +10,13 @@ import com.freeletics.khonshu.navigation.internal.InternalNavigationTestingApi
 import java.io.File
 
 private const val PLACEHOLDER = "<!-- DEEPLINK INTENT FILTERS -->"
+private const val PATH_ADVANCED_PATTERN_MIN_SDK = 31
 
 internal fun configure(
     configurationFile: File,
     inputManifestFile: File,
     outputManifestFile: File,
+    minSdk: Int,
 ) {
     val manifest = inputManifestFile.readLines().toMutableList()
     val placeholderIndex = manifest.indexOfFirst { it.contains(PLACEHOLDER) }
@@ -24,13 +26,13 @@ internal fun configure(
 
     val definitions = DeepLinkDefinitions.decodeFromString(configurationFile.readText())
     val indentation = manifest[placeholderIndex].takeWhile { it == ' ' }
-    manifest[placeholderIndex] = intentFiltersFromConfig(definitions, indentation)
+    manifest[placeholderIndex] = intentFiltersFromConfig(definitions, indentation, minSdk)
 
     outputManifestFile.writeText(manifest.joinToString(separator = "\n"))
 }
 
-private fun intentFiltersFromConfig(definitions: DeepLinkDefinitions, indentation: String): String {
-    val builder = IntentFilterBuilder(indentation)
+private fun intentFiltersFromConfig(definitions: DeepLinkDefinitions, indentation: String, minSdk: Int): String {
+    val builder = IntentFilterBuilder(indentation, minSdk >= PATH_ADVANCED_PATTERN_MIN_SDK)
 
     val deepLinksWithGlobalPrefixes = definitions.deepLinks.values.filter { it.prefixes.isEmpty() }
     if (deepLinksWithGlobalPrefixes.isNotEmpty()) {
@@ -68,6 +70,7 @@ private fun IntentFilterBuilder.appendIntentFilter(prefix: PrefixDefinition, dee
 
 private class IntentFilterBuilder(
     private val indentation: String,
+    private val useAdvancedPatterns: Boolean,
 ) {
     private val builder = StringBuilder()
 
@@ -83,14 +86,25 @@ private class IntentFilterBuilder(
         builder.appendLine("$indentation    <category android:name=\"${category}\" />")
     }
 
-    @OptIn(InternalNavigationTestingApi::class)
     fun appendData(scheme: String, host: String, pattern: PatternDefinition) {
-        val pathPattern = DeepLinkHandler.Pattern(pattern.value).replacePlaceholders { ".*" }
         builder.appendLine("$indentation    <data")
         builder.appendLine("$indentation        android:scheme=\"${scheme}\"")
         builder.appendLine("$indentation        android:host=\"${host}\"")
-        builder.appendLine("$indentation        android:pathPattern=\"/${pathPattern}\"")
+        appendPath(pattern)
         builder.appendLine("$indentation        />")
+    }
+
+    @OptIn(InternalNavigationTestingApi::class)
+    private fun appendPath(pattern: PatternDefinition) {
+        if (useAdvancedPatterns) {
+            val path = DeepLinkHandler.Pattern(pattern.value.removeSuffix("/"))
+                .replacePlaceholders { "[^/]+" }
+            val advancedPathPattern = if (path.isEmpty()) "/{0,1}" else "/$path/{0,1}"
+            builder.appendLine("$indentation        android:pathAdvancedPattern=\"$advancedPathPattern\"")
+        } else {
+            val path = DeepLinkHandler.Pattern(pattern.value).replacePlaceholders { ".*" }
+            builder.appendLine("$indentation        android:pathPattern=\"/$path\"")
+        }
     }
 
     fun end() {

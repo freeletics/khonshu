@@ -32,10 +32,18 @@ internal class DeepLinkMatcherTest {
         assertThat(handler)
             .createDeepLinkIfMatching("https://a.com/home/world", prefixes).isNull() // different path
         assertThat(handler).createDeepLinkIfMatching("https://a.com/home/", prefixes)
-            .isNull() // trailing slash that is not in pattern
+            .isNotNull() // optional trailing slash
         assertThat(handler).createDeepLinkIfMatching("https://c.com/home", prefixes).isNull() // different domain
         assertThat(handler).createDeepLinkIfMatching("https://a.abc/home", prefixes).isNull() // different tld
         assertThat(handler).createDeepLinkIfMatching("web://b.de/home", prefixes).isNull() // different scheme
+    }
+
+    @Test
+    fun `when the pattern ends in a slash`() {
+        val handler = TestDeepLinkHandler("home/")
+
+        assertThat(handler).createDeepLinkIfMatching("https://a.com/home", prefixes).isNotNull()
+        assertThat(handler).createDeepLinkIfMatching("https://a.com/home/", prefixes).isNotNull()
     }
 
     @Test
