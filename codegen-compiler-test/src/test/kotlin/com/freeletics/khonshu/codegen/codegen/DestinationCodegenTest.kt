@@ -15,7 +15,6 @@ import com.squareup.kotlinpoet.SET
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.UNIT
 import com.squareup.kotlinpoet.asClassName
-import com.test.TestOverlayRoute
 import dev.zacsweers.metro.AppScope
 import org.intellij.lang.annotations.Language
 import org.junit.Test
@@ -413,12 +412,26 @@ internal class DestinationCodegenTest {
     }
 
     @Test
-    fun `generates code for ComposeScreenData with overlay route`() {
+    fun `generates an overlay for the deprecated route marker`() {
+        testOverlayDestination(useMarker = true, setOverlay = false)
+    }
+
+    @Test
+    fun `generates an overlay when both the route marker and annotation flag are present`() {
+        testOverlayDestination(useMarker = true, setOverlay = true)
+    }
+
+    @Test
+    fun `generates an overlay for the annotation flag alone`() {
+        testOverlayDestination(useMarker = false, setOverlay = true)
+    }
+
+    private fun testOverlayDestination(useMarker: Boolean, setOverlay: Boolean) {
         val navigation = navigation.copy(
-            route = TestOverlayRoute::class.asClassName(),
+            route = ClassName("com.test", "TestOverlayRoute"),
             overlay = true,
         )
-        val dialogData = data.copy(
+        val overlayData = data.copy(
             scope = navigation.route,
             navigation = navigation,
         )
@@ -430,14 +443,19 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import com.freeletics.khonshu.codegen.NavDestination
+            import com.freeletics.khonshu.navigation.NavRoute
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+
+            @Suppress("DEPRECATION")
+            public class TestOverlayRoute : NavRoute${if (useMarker) ", com.freeletics.khonshu.codegen.Overlay" else ""}
 
             @NavDestination(
               route = TestOverlayRoute::class,
               parentScope = TestParentRoute::class,
               stateMachine = TestStateMachine::class,
               destinationScope = TestDestinationScope::class,
+              ${if (setOverlay) "overlay = true," else ""}
             )
             @Composable
             @Suppress("unused_parameter")
@@ -599,7 +617,7 @@ internal class DestinationCodegenTest {
 
             """.trimIndent()
 
-        test(dialogData, "com/test/Test.kt", source, expected)
+        test(overlayData, "com/test/Test.kt", source, expected)
     }
 
     @Test

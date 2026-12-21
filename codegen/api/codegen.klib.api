@@ -11,10 +11,12 @@ open annotation class com.freeletics.khonshu.codegen.internal/InternalCodegenApi
 }
 
 open annotation class com.freeletics.khonshu.codegen/NavDestination : kotlin/Annotation { // com.freeletics.khonshu.codegen/NavDestination|null[0]
-    constructor <init>(kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/BaseRoute>, kotlin.reflect/KClass<*> = ..., kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*> = ...) // com.freeletics.khonshu.codegen/NavDestination.<init>|<init>(kotlin.reflect.KClass<out|com.freeletics.khonshu.navigation.BaseRoute>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>){}[0]
+    constructor <init>(kotlin.reflect/KClass<out com.freeletics.khonshu.navigation/BaseRoute>, kotlin.reflect/KClass<*> = ..., kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*> = ..., kotlin/Boolean = ...) // com.freeletics.khonshu.codegen/NavDestination.<init>|<init>(kotlin.reflect.KClass<out|com.freeletics.khonshu.navigation.BaseRoute>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>;kotlin.Boolean){}[0]
 
     final val destinationScope // com.freeletics.khonshu.codegen/NavDestination.destinationScope|{}destinationScope[0]
         final fun <get-destinationScope>(): kotlin.reflect/KClass<*> // com.freeletics.khonshu.codegen/NavDestination.destinationScope.<get-destinationScope>|<get-destinationScope>(){}[0]
+    final val overlay // com.freeletics.khonshu.codegen/NavDestination.overlay|{}overlay[0]
+        final fun <get-overlay>(): kotlin/Boolean // com.freeletics.khonshu.codegen/NavDestination.overlay.<get-overlay>|<get-overlay>(){}[0]
     final val parentScope // com.freeletics.khonshu.codegen/NavDestination.parentScope|{}parentScope[0]
         final fun <get-parentScope>(): kotlin.reflect/KClass<*> // com.freeletics.khonshu.codegen/NavDestination.parentScope.<get-parentScope>|<get-parentScope>(){}[0]
     final val route // com.freeletics.khonshu.codegen/NavDestination.route|{}route[0]

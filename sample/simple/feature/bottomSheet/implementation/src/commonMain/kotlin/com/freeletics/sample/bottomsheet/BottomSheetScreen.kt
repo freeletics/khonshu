@@ -17,6 +17,7 @@ import com.freeletics.sample.bottomsheet.nav.BottomSheetRoute
 @NavDestination(
     route = BottomSheetRoute::class,
     stateMachine = BottomSheetStateMachine::class,
+    overlay = true,
 )
 @Composable
 fun BottomSheetScreen(

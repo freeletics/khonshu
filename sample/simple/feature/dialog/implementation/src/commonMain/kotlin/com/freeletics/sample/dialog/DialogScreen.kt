@@ -17,6 +17,7 @@ import com.freeletics.sample.dialog.nav.DialogRoute
 @NavDestination(
     route = DialogRoute::class,
     stateMachine = DialogStateMachine::class,
+    overlay = true,
 )
 @Composable
 fun DialogScreen(
