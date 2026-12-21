@@ -38,6 +38,19 @@ the composable:
 - A `(NavRoot, BaseRoute) -> Unit` function that will be called whenever the currently shown destination
   changes. This is optional and null can be passed instead.
 
+For Android Recents URL sharing, implement `ShareableRoute` on routes that have a canonical web
+URL. The generated Activity provides the current destination's URL through
+`onProvideAssistContent()`; supported devices can then offer that URL from Recents.
+
+```kotlin
+@Serializable
+data class ArticleRoute(val id: String) : ShareableRoute {
+    override val webUri = "https://example.com/articles/$id"
+}
+```
+
+Routes that don't implement `ShareableRoute`, or whose `webUri` is `null`, don't share a URL.
+
 The code generation will automatically take care of creating a `HostNavigator` and
 makes it available in the `scope`. Screens navigate by injecting `DestinationNavigator2`, see
 [Navigation set up](get-started.md#navigation-set-up).

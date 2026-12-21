@@ -3,7 +3,9 @@ package com.freeletics.khonshu.codegen.codegen
 import com.freeletics.khonshu.codegen.BaseData
 import com.freeletics.khonshu.codegen.HostActivityData
 import com.freeletics.khonshu.codegen.util.InternalCodegenApi
+import com.freeletics.khonshu.codegen.util.androidUri
 import com.freeletics.khonshu.codegen.util.asLaunchInfo
+import com.freeletics.khonshu.codegen.util.assistContent
 import com.freeletics.khonshu.codegen.util.bundle
 import com.freeletics.khonshu.codegen.util.compositionLocalProvider
 import com.freeletics.khonshu.codegen.util.globalGraphProvider
@@ -15,11 +17,13 @@ import com.freeletics.khonshu.codegen.util.remember
 import com.freeletics.khonshu.codegen.util.retain
 import com.freeletics.khonshu.codegen.util.savedStateHandle
 import com.freeletics.khonshu.codegen.util.setContent
+import com.freeletics.khonshu.codegen.util.shareableRoute
 import com.freeletics.khonshu.codegen.util.suppressLint
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier.OVERRIDE
 import com.squareup.kotlinpoet.KModifier.PRIVATE
 import com.squareup.kotlinpoet.PropertySpec
+import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
 
 internal val Generator<out BaseData>.activityName
@@ -34,8 +38,18 @@ internal class HostActivityGenerator(
             .addAnnotation(suppressLint("RestrictedApi"))
             .superclass(data.activityBaseClass)
             .addProperty(savedStateHandleProperty())
+            .addProperty(currentWebUriProperty())
             .addFunction(onCreateFun())
+            .addFunction(onProvideAssistContentFun())
             .addFunction(onSaveInstanceStateFun())
+            .build()
+    }
+
+    private fun currentWebUriProperty(): PropertySpec {
+        return PropertySpec.builder("currentWebUri", STRING.copy(nullable = true))
+            .addModifiers(PRIVATE)
+            .mutable(true)
+            .initializer("null")
             .build()
     }
 
@@ -72,11 +86,26 @@ internal class HostActivityGenerator(
             .addStatement("%M(⇥", navHost)
             .addStatement("navigator = %M(graph) { graph.hostNavigator },", remember)
             .addStatement("modifier = modifier,")
-            .addStatement("destinationChangedCallback = destinationChangedCallback,")
+            .addCode(
+                "destinationChangedCallback = { root, route ->\n" +
+                    "  currentWebUri = (route as? %T)?.webUri\n" +
+                    "  destinationChangedCallback?.invoke(root, route)\n" +
+                    "},\n",
+                shareableRoute,
+            )
             .addStatement("⇤)")
             .endControlFlow()
             .endControlFlow()
             .endControlFlow()
+            .build()
+    }
+
+    private fun onProvideAssistContentFun(): FunSpec {
+        return FunSpec.builder("onProvideAssistContent")
+            .addModifiers(OVERRIDE)
+            .addParameter("outContent", assistContent)
+            .addStatement("super.onProvideAssistContent(outContent)")
+            .addStatement("outContent.webUri = currentWebUri?.let(%T::parse)", androidUri)
             .build()
     }
 

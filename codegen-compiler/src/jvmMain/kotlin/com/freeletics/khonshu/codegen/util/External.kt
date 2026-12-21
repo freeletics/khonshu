@@ -29,6 +29,7 @@ internal val localHostGraphProvider =
 internal val stackSnapshot = ClassName("com.freeletics.khonshu.navigation.internal", "StackSnapshot")
 internal val stackEntry = ClassName("com.freeletics.khonshu.navigation.internal", "StackEntry")
 internal val baseRoute = ClassName("com.freeletics.khonshu.navigation", "BaseRoute")
+internal val shareableRoute = ClassName("com.freeletics.khonshu.navigation", "ShareableRoute")
 internal val navRoot = ClassName("com.freeletics.khonshu.navigation", "NavRoot")
 internal val destinationNavigator = ClassName("com.freeletics.khonshu.navigation", "DestinationNavigator")
 internal val destinationNavigator2 = ClassName("com.freeletics.khonshu.navigation", "DestinationNavigator2")
@@ -100,4 +101,6 @@ internal val uiViewController = ClassName("platform.UIKit", "UIViewController")
 
 // Android
 internal val suppressLint = ClassName("android.annotation", "SuppressLint")
+internal val assistContent = ClassName("android.app.assist", "AssistContent")
+internal val androidUri = ClassName("android.net", "Uri")
 internal val bundle = ClassName("android.os", "Bundle")

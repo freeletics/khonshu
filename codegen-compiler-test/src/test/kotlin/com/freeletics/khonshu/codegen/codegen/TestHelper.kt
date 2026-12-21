@@ -18,12 +18,33 @@ internal fun test(
     source: String,
     expectedCode: String,
     warningsAsErrors: Boolean = true,
+    additionalSources: List<Pair<String, String>> = emptyList(),
 ) {
-    compile(fileName = fileName, source = source, data = data, expectedCode = expectedCode, warningsAsErrors)
-    compileWithKsp(fileName = fileName, source = source, expectedCode = expectedCode, warningsAsErrors)
+    compile(
+        fileName = fileName,
+        source = source,
+        data = data,
+        expectedCode = expectedCode,
+        warningsAsErrors = warningsAsErrors,
+        additionalSources = additionalSources,
+    )
+    compileWithKsp(
+        fileName = fileName,
+        source = source,
+        expectedCode = expectedCode,
+        warningsAsErrors = warningsAsErrors,
+        additionalSources = additionalSources,
+    )
 }
 
-private fun compile(fileName: String, source: String, data: BaseData, expectedCode: String, warningsAsErrors: Boolean) {
+private fun compile(
+    fileName: String,
+    source: String,
+    data: BaseData,
+    expectedCode: String,
+    warningsAsErrors: Boolean,
+    additionalSources: List<Pair<String, String>>,
+) {
     val generatedCode = FileGenerator().generate(data).toString()
 
     assertThat(generatedCode).isEqualTo(expectedCode)
@@ -32,7 +53,7 @@ private fun compile(fileName: String, source: String, data: BaseData, expectedCo
         sources = listOf(
             fileName to source,
             fileName.testFileName() to generatedCode,
-        ),
+        ) + additionalSources,
         compilerPlugins = listOf(ComposePluginRegistrar()),
         warningsAsErrors = warningsAsErrors,
     ).compile {
@@ -45,10 +66,12 @@ private fun compileWithKsp(
     source: String,
     expectedCode: String,
     warningsAsErrors: Boolean,
+    additionalSources: List<Pair<String, String>>,
 ) {
     kspCompilation(
         source = source,
         fileName = fileName,
+        additionalSources = additionalSources,
         compilerPlugins = listOf(ComposePluginRegistrar()),
         symbolProcessors = listOf(KhonshuSymbolProcessorProvider()),
         warningsAsErrors = warningsAsErrors,
