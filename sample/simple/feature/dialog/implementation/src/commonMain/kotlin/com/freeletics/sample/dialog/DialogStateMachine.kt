@@ -1,9 +1,9 @@
 package com.freeletics.sample.dialog
 
-import com.freeletics.khonshu.statemachine.StateMachine
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 import dev.zacsweers.metro.Inject
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 object DialogState
 
@@ -12,15 +12,17 @@ sealed interface DialogAction {
 }
 
 @Inject
+@OptIn(ExperimentalCoroutinesApi::class)
 class DialogStateMachine(
     private val navigator: DialogNavigator,
-) : StateMachine<DialogState, DialogAction> {
-    private val _state = MutableStateFlow(DialogState)
-    override val state: Flow<DialogState> = _state
+) : FlowReduxStateMachineFactory<DialogState, DialogAction>() {
+    init {
+        initializeWith { DialogState }
 
-    override suspend fun dispatch(action: DialogAction) {
-        when (action) {
-            DialogAction.DismissRequested -> navigator.navigateBack()
+        spec {
+            inState<DialogState> {
+                onActionEffect<DialogAction.DismissRequested> { navigator.navigateBack() }
+            }
         }
     }
 }

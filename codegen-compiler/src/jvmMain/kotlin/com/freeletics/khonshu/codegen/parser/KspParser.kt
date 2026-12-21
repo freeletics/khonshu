@@ -11,7 +11,6 @@ import com.freeletics.khonshu.codegen.util.appScope
 import com.freeletics.khonshu.codegen.util.asLambdaParameter
 import com.freeletics.khonshu.codegen.util.baseRoute
 import com.freeletics.khonshu.codegen.util.functionToLambda
-import com.freeletics.khonshu.codegen.util.khonshuStateMachine
 import com.freeletics.khonshu.codegen.util.overlay
 import com.freeletics.khonshu.codegen.util.simpleNavHost
 import com.freeletics.khonshu.codegen.util.simpleNavHostLambda
@@ -39,7 +38,7 @@ internal fun KSFunctionDeclaration.toDestinationData(
     annotation: KSAnnotation,
     logger: KSPLogger,
 ): DestinationData? {
-    val (stateMachineClass, stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
+    val (stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
 
     val navigation = Navigation(
         route = annotation.route,
@@ -56,7 +55,6 @@ internal fun KSFunctionDeclaration.toDestinationData(
         stateMachine = annotation.stateMachine,
         navigation = navigation,
         composableParameter = getInjectedParameters(stateParameter, actionParameter),
-        stateMachineClass = stateMachineClass,
         stateParameter = this.getParameterWithType(stateParameter),
         sendActionParameter = this.getParameterWithType(actionParameter),
     )
@@ -66,7 +64,7 @@ internal fun KSFunctionDeclaration.toHostActivityData(
     annotation: KSAnnotation,
     logger: KSPLogger,
 ): HostActivityData? {
-    val (stateMachineClass, stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
+    val (stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
 
     val navHostParameter = navHostParameter(logger) ?: return null
 
@@ -90,7 +88,6 @@ internal fun KSFunctionDeclaration.toHostActivityData(
         activityBaseClass = annotation.activityBaseClass,
         navHostParameter = navHostParameter,
         composableParameter = getInjectedParameters(stateParameter, actionParameter, navHostParameter.typeName),
-        stateMachineClass = stateMachineClass,
         stateParameter = getParameterWithType(stateParameter),
         sendActionParameter = getParameterWithType(actionParameter),
     )
@@ -100,7 +97,7 @@ internal fun KSFunctionDeclaration.toHostWindowData(
     annotation: KSAnnotation,
     logger: KSPLogger,
 ): HostWindowData? {
-    val (stateMachineClass, stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
+    val (stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
 
     val navHostParameter = navHostParameter(logger) ?: return null
 
@@ -112,7 +109,6 @@ internal fun KSFunctionDeclaration.toHostWindowData(
         stateMachine = annotation.stateMachine,
         navHostParameter = navHostParameter,
         composableParameter = getInjectedParameters(stateParameter, actionParameter, navHostParameter.typeName),
-        stateMachineClass = stateMachineClass,
         stateParameter = getParameterWithType(stateParameter),
         sendActionParameter = getParameterWithType(actionParameter),
     )
@@ -122,7 +118,7 @@ internal fun KSFunctionDeclaration.toHostViewControllerData(
     annotation: KSAnnotation,
     logger: KSPLogger,
 ): HostViewControllerData? {
-    val (stateMachineClass, stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
+    val (stateParameter, actionParameter) = annotation.stateMachineParameters(logger) ?: return null
 
     val navHostParameter = navHostParameter(logger) ?: return null
 
@@ -134,7 +130,6 @@ internal fun KSFunctionDeclaration.toHostViewControllerData(
         stateMachine = annotation.stateMachine,
         navHostParameter = navHostParameter,
         composableParameter = getInjectedParameters(stateParameter, actionParameter, navHostParameter.typeName),
-        stateMachineClass = stateMachineClass,
         stateParameter = getParameterWithType(stateParameter),
         sendActionParameter = getParameterWithType(actionParameter),
     )
@@ -233,21 +228,20 @@ private fun KSFunctionDeclaration.navHostParameter(logger: KSPLogger): Composabl
     return parameter
 }
 
-private fun KSAnnotation.stateMachineParameters(logger: KSPLogger): Triple<ClassName, TypeName, TypeName>? {
+private fun KSAnnotation.stateMachineParameters(logger: KSPLogger): Pair<TypeName, TypeName>? {
     val stateMachineDeclaration = stateMachineType.declaration as KSClassDeclaration
 
     val stateMachineType = stateMachineDeclaration.allSuperTypes(true).firstNotNullOfOrNull { superType ->
-        superType.asParameterized()?.takeIf { it.rawType == khonshuStateMachine || it.rawType == stateMachineFactory }
+        superType.asParameterized()?.takeIf { it.rawType == stateMachineFactory }
     }
     if (stateMachineType == null) {
-        logger.error("$stateMachine does not extend $khonshuStateMachine or $stateMachineFactory")
+        logger.error("$stateMachine does not extend $stateMachineFactory")
         return null
     }
 
-    val stateMachineClass = stateMachineType.rawType
     val stateParameter = stateMachineType.typeArguments[0]
     val actionParameter = stateMachineType.typeArguments[1].asLambdaParameter()
-    return Triple(stateMachineClass, stateParameter, actionParameter)
+    return Pair(stateParameter, actionParameter)
 }
 
 private fun KSAnnotation.parentScopeExtendsBaseRoute(): Boolean {

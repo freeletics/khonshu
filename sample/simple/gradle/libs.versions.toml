@@ -17,6 +17,7 @@ compose = "1.12.2"
 coroutines = "1.11.0"
 dependency-analysis = "3.21.0"
 fgp = "0.43.0"
+flowredux = "2.1.1"
 java-target = "17"
 java-toolchain = "21"
 khonshu = "0.40.0"
@@ -44,10 +45,10 @@ compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", v
 compose-material = { module = "org.jetbrains.compose.material3:material3", version = "1.10.0-alpha05" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+flowredux = { module = "com.freeletics.flowredux2:flowredux", version.ref = "flowredux" }
 khonshu-navigation = { module = "com.freeletics.khonshu:navigation", version.ref = "khonshu" }
 khonshu-codegen-compiler = { module = "com.freeletics.khonshu:codegen-compiler", version.ref = "khonshu" }
 khonshu-codegen-runtime = { module = "com.freeletics.khonshu:codegen-runtime", version.ref = "khonshu" }
-khonshu-statemachine = { module = "com.freeletics.khonshu:state-machine", version.ref = "khonshu" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version = "1.13.0" }
 
 [plugins]

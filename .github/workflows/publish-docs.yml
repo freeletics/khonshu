@@ -69,10 +69,6 @@ jobs:
           cp -R navigation/build/dokka/html/. docs/navigation/API/runtime
           mkdir -p docs/navigation/API/testing
           cp -R navigation-testing/build/dokka/html/. docs/navigation/API/testing/
-          mkdir -p docs/helpers/API/state-machine
-          cp -R state-machine/build/dokka/html/. docs/helpers/API/state-machine/
-          mkdir -p docs/helpers/API/state-machine-testing
-          cp -R state-machine-testing/build/dokka/html/. docs/helpers/API/state-machine-testing/
           mkdir -p docs/helpers/API/text-resource
           cp -R text-resource/build/dokka/html/. docs/helpers/API/text-resource/
           mkdir -p docs/codegen/API/runtime

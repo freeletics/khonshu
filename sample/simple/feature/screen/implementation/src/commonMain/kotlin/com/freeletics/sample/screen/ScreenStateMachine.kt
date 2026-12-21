@@ -1,13 +1,10 @@
 package com.freeletics.sample.screen
 
-import com.freeletics.khonshu.statemachine.StateMachine
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 import com.freeletics.sample.screen.nav.ScreenRoute
 import dev.zacsweers.metro.Inject
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 data class ScreenState(val number: Int, val result: String? = null, val locationPermissionGranted: Boolean? = null)
 
@@ -26,38 +23,33 @@ sealed interface ScreenAction {
 }
 
 @Inject
+@OptIn(ExperimentalCoroutinesApi::class)
 class ScreenStateMachine(
     route: ScreenRoute,
     private val navigator: ScreenNavigator,
     private val locationPermissionNavigator: LocationPermissionNavigator,
-) : StateMachine<ScreenState, ScreenAction> {
-    private val _state = MutableStateFlow(ScreenState(route.number))
-    override val state: Flow<ScreenState> = channelFlow {
-        launch { observeScreenResults() }
-        launch { observeLocationPermissionResults() }
-        _state.collect { send(it) }
-    }
+) : FlowReduxStateMachineFactory<ScreenState, ScreenAction>() {
+    init {
+        initializeWith { ScreenState(route.number) }
 
-    override suspend fun dispatch(action: ScreenAction) {
-        when (action) {
-            ScreenAction.ScreenButtonClicked -> navigator.navigateToScreen()
-            ScreenAction.DialogButtonClicked -> navigator.navigateToDialog()
-            ScreenAction.BottomSheetButtonClicked -> navigator.navigateToBottomSheet()
-            ScreenAction.ReplaceAllButtonClicked -> navigator.replaceAllWithNewRoot()
-            ScreenAction.ScreenForResultButtonClicked -> navigator.navigateToScreenForResult()
-            ScreenAction.LocationPermissionButtonClicked -> locationPermissionNavigator.requestLocationPermission()
-        }
-    }
+        spec {
+            inState<ScreenState> {
+                collectWhileInState(navigator.destinationResult.results) { result ->
+                    mutate { copy(result = result.data) }
+                }
+                collectWhileInState(locationPermissionNavigator.locationPermissionGranted) { granted ->
+                    mutate { copy(locationPermissionGranted = granted) }
+                }
 
-    private suspend fun observeScreenResults() {
-        navigator.destinationResult.results.collect { result ->
-            _state.update { it.copy(result = result.data) }
-        }
-    }
-
-    private suspend fun observeLocationPermissionResults() {
-        locationPermissionNavigator.locationPermissionGranted.collect { granted ->
-            _state.update { it.copy(locationPermissionGranted = granted) }
+                onActionEffect<ScreenAction.ScreenButtonClicked> { navigator.navigateToScreen() }
+                onActionEffect<ScreenAction.DialogButtonClicked> { navigator.navigateToDialog() }
+                onActionEffect<ScreenAction.BottomSheetButtonClicked> { navigator.navigateToBottomSheet() }
+                onActionEffect<ScreenAction.ReplaceAllButtonClicked> { navigator.replaceAllWithNewRoot() }
+                onActionEffect<ScreenAction.ScreenForResultButtonClicked> { navigator.navigateToScreenForResult() }
+                onActionEffect<ScreenAction.LocationPermissionButtonClicked> {
+                    locationPermissionNavigator.requestLocationPermission()
+                }
+            }
         }
     }
 }

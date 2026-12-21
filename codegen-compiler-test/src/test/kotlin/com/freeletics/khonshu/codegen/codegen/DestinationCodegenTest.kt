@@ -33,10 +33,9 @@ internal class DestinationCodegenTest {
         packageName = "com.test",
         scope = navigation.route,
         parentScope = ClassName("com.test.parent", "TestParentRoute"),
-        stateMachine = ClassName("com.test", "TestStateMachine"),
+        stateMachine = ClassName("com.test", "TestStateMachineFactory"),
         navigation = navigation,
         composableParameter = emptyList(),
-        stateMachineClass = ClassName("com.freeletics.khonshu.statemachine", "StateMachine"),
         stateParameter = ComposableParameter("state", ClassName("com.test", "TestState")),
         sendActionParameter = ComposableParameter(
             "sendAction",
@@ -59,7 +58,7 @@ internal class DestinationCodegenTest {
             @NavDestination(
               route = TestRoute::class,
               parentScope = TestParentRoute::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
               destinationScope = TestDestinationScope::class,
             )
             @Composable
@@ -77,13 +76,12 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
             import com.freeletics.khonshu.navigation.DestinationNavigator
             import com.freeletics.khonshu.navigation.DestinationNavigator2
@@ -108,17 +106,15 @@ internal class DestinationCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
-            import kotlinx.coroutines.launch
-
+            
             @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
@@ -192,19 +188,14 @@ internal class DestinationCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+              )
             }
 
             @OptIn(InternalCodegenApi::class)
@@ -247,7 +238,7 @@ internal class DestinationCodegenTest {
 
             @NavDestination(
               route = TestRoute::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -264,14 +255,13 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.codegen.`internal`.getGraph
             import com.freeletics.khonshu.navigation.DestinationNavigator
             import com.freeletics.khonshu.navigation.DestinationNavigator2
@@ -295,17 +285,15 @@ internal class DestinationCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
-            import kotlinx.coroutines.launch
-
+            
             @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
@@ -379,19 +367,14 @@ internal class DestinationCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+              )
             }
 
             @OptIn(InternalCodegenApi::class)
@@ -436,7 +419,7 @@ internal class DestinationCodegenTest {
             @NavDestination(
               route = TestOverlayRoute::class,
               parentScope = TestParentRoute::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
               destinationScope = TestDestinationScope::class,
             )
             @Composable
@@ -454,13 +437,12 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
             import com.freeletics.khonshu.navigation.DestinationNavigator
             import com.freeletics.khonshu.navigation.DestinationNavigator2
@@ -485,17 +467,15 @@ internal class DestinationCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
-            import kotlinx.coroutines.launch
-
+            
             @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestOverlayRoute::class,
               additionalScopes = [],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               @ForScope(TestOverlayRoute::class)
               public val platformNavigator: PlatformNavigator
@@ -569,19 +549,14 @@ internal class DestinationCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+              )
             }
 
             @OptIn(InternalCodegenApi::class)
@@ -640,7 +615,7 @@ internal class DestinationCodegenTest {
             @NavDestination(
               route = TestRoute::class,
               parentScope = TestParentRoute::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
               destinationScope = TestDestinationScope::class,
             )
             @Composable
@@ -662,13 +637,12 @@ internal class DestinationCodegenTest {
 
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
             import com.freeletics.khonshu.navigation.DestinationNavigator
             import com.freeletics.khonshu.navigation.DestinationNavigator2
@@ -696,18 +670,16 @@ internal class DestinationCodegenTest {
             import kotlin.Int
             import kotlin.OptIn
             import kotlin.String
-            import kotlin.Unit
             import kotlin.collections.Map
             import kotlin.collections.Set
-            import kotlinx.coroutines.launch
-
+            
             @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
             @GraphExtension(
               scope = TestRoute::class,
               additionalScopes = [],
             )
             public interface KhonshuTest2Graph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               @ForScope(TestRoute::class)
               public val platformNavigator: PlatformNavigator
@@ -793,23 +765,18 @@ internal class DestinationCodegenTest {
               val jvmTest = remember { graph.jvmTest }
               val testSet = remember { graph.testSet }
               val testMap = remember { graph.testMap }
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test2(
-                  testClass = testClass,
-                  jvmTest = jvmTest,
-                  testSet = testSet,
-                  testMap = testMap,
-                  state = currentState,
-                  sendAction = sendAction,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test2(
+                testClass = testClass,
+                jvmTest = jvmTest,
+                testSet = testSet,
+                testMap = testMap,
+                state = currentState,
+                sendAction = sendAction,
+              )
             }
 
             @OptIn(InternalCodegenApi::class)
@@ -849,366 +816,6 @@ internal class DestinationCodegenTest {
             @NavDestination(
               route = TestRoute::class,
               parentScope = TestParentRoute::class,
-              stateMachine = TestStateMachine::class,
-              destinationScope = TestDestinationScope::class,
-            )
-            @Composable
-            @Suppress("unused_parameter")
-            public fun Test(
-              state: TestState,
-            ) {}
-            """.trimIndent()
-
-        @Language("kotlin")
-        val expected =
-            """
-            package com.test
-
-            import androidx.compose.runtime.Composable
-            import androidx.compose.runtime.remember
-            import androidx.lifecycle.SavedStateHandle
-            import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
-            import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
-            import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
-            import com.freeletics.khonshu.navigation.DestinationNavigator
-            import com.freeletics.khonshu.navigation.DestinationNavigator2
-            import com.freeletics.khonshu.navigation.HostNavigator
-            import com.freeletics.khonshu.navigation.NavDestination
-            import com.freeletics.khonshu.navigation.PlatformNavigator
-            import com.freeletics.khonshu.navigation.PlatformNavigatorEffect
-            import com.freeletics.khonshu.navigation.ScreenDestination
-            import com.freeletics.khonshu.navigation.StackEntryState
-            import com.freeletics.khonshu.navigation.`internal`.DefaultDestinationNavigator
-            import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
-            import com.freeletics.khonshu.navigation.`internal`.StackEntry
-            import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
-            import com.test.destination.TestDestinationScope
-            import com.test.parent.TestParentRoute
-            import dev.zacsweers.metro.ContributesTo
-            import dev.zacsweers.metro.ForScope
-            import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
-            import dev.zacsweers.metro.Provides
-            import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
-            import kotlin.OptIn
-            import kotlin.collections.Set
-
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
-            @GraphExtension(
-              scope = TestRoute::class,
-              additionalScopes = [],
-            )
-            public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
-
-              @ForScope(TestRoute::class)
-              public val platformNavigator: PlatformNavigator
-
-              public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
-
-              @Provides
-              public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
-
-              @Provides
-              @SingleIn(TestRoute::class)
-              @ForScope(TestRoute::class)
-              public fun providePlatformNavigator(hostNavigator: HostNavigator, @ForScope(TestRoute::class) destinationNavigator: DestinationNavigator = DefaultDestinationNavigator(hostNavigator)): PlatformNavigator = destinationNavigator
-
-              @Provides
-              public fun provideDestinationNavigator2(hostNavigator: HostNavigator, stackEntry: StackEntry<TestRoute>): DestinationNavigator2 = hostNavigator.destinationNavigator(stackEntry)
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideStackEntryState(stackEntry: StackEntry<TestRoute>): StackEntryState = stackEntry.state
-
-              @ContributesTo(TestParentRoute::class)
-              @GraphExtension.Factory
-              public interface Factory {
-                public fun createKhonshuTestGraph(@Provides stackEntry: StackEntry<TestRoute>): KhonshuTestGraph
-              }
-            }
-
-            @OptIn(InternalCodegenApi::class)
-            public object KhonshuTestGraphProvider : DestinationGraphProvider<TestRoute, KhonshuTestGraph> {
-              @OptIn(InternalNavigationCodegenApi::class)
-              override fun provide(
-                entry: StackEntry<TestRoute>,
-                snapshot: StackSnapshot,
-                provider: HostGraphProvider,
-              ): KhonshuTestGraph = getGraphFromParentRoute(entry, snapshot, provider, TestParentRoute::class) { factory: KhonshuTestGraph.Factory ->
-                factory.createKhonshuTestGraph(entry)
-              }
-            }
-
-            @Composable
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
-            public fun KhonshuTest(snapshot: StackSnapshot, entry: StackEntry<TestRoute>) {
-              val provider = LocalHostGraphProvider.current
-              val graph = remember(entry, snapshot, provider) {
-                KhonshuTestGraphProvider.provide(entry, snapshot, provider)
-              }
-
-              KhonshuTest(graph)
-
-              PlatformNavigatorEffect(graph.platformNavigator)
-            }
-
-            @Composable
-            @OptIn(InternalCodegenApi::class)
-            private fun KhonshuTest(graph: KhonshuTestGraph) {
-              val stateMachine = remember { graph.testStateMachine }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                )
-              }
-            }
-
-            @OptIn(InternalCodegenApi::class)
-            @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
-              @Provides
-              @IntoSet
-              @OptIn(InternalNavigationCodegenApi::class)
-              public fun provideTestNavDestination(): NavDestination<*> = ScreenDestination<TestRoute, TestParentRoute>(KhonshuTestGraphProvider) { snapshot, route ->
-                KhonshuTest(snapshot, route)
-              }
-            }
-
-            """.trimIndent()
-
-        test(withoutSendAction, "com/test/Test.kt", source, expected)
-    }
-
-    @Test
-    fun `generates code for ComposeScreenData without state`() {
-        val withoutSendAction = data.copy(
-            stateParameter = null,
-        )
-
-        @Language("kotlin")
-        val source =
-            """
-            package com.test
-
-            import androidx.compose.runtime.Composable
-            import com.freeletics.khonshu.codegen.NavDestination
-            import com.test.destination.TestDestinationScope
-            import com.test.parent.TestParentRoute
-
-            @NavDestination(
-              route = TestRoute::class,
-              parentScope = TestParentRoute::class,
-              stateMachine = TestStateMachine::class,
-              destinationScope = TestDestinationScope::class,
-            )
-            @Composable
-            @Suppress("unused_parameter")
-            public fun Test(
-              sendAction: (TestAction) -> Unit
-            ) {}
-            """.trimIndent()
-
-        @Language("kotlin")
-        val expected =
-            """
-            package com.test
-
-            import androidx.compose.runtime.Composable
-            import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
-            import androidx.lifecycle.SavedStateHandle
-            import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
-            import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
-            import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
-            import com.freeletics.khonshu.navigation.DestinationNavigator
-            import com.freeletics.khonshu.navigation.DestinationNavigator2
-            import com.freeletics.khonshu.navigation.HostNavigator
-            import com.freeletics.khonshu.navigation.NavDestination
-            import com.freeletics.khonshu.navigation.PlatformNavigator
-            import com.freeletics.khonshu.navigation.PlatformNavigatorEffect
-            import com.freeletics.khonshu.navigation.ScreenDestination
-            import com.freeletics.khonshu.navigation.StackEntryState
-            import com.freeletics.khonshu.navigation.`internal`.DefaultDestinationNavigator
-            import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
-            import com.freeletics.khonshu.navigation.`internal`.StackEntry
-            import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
-            import com.test.destination.TestDestinationScope
-            import com.test.parent.TestParentRoute
-            import dev.zacsweers.metro.ContributesTo
-            import dev.zacsweers.metro.ForScope
-            import dev.zacsweers.metro.GraphExtension
-            import dev.zacsweers.metro.IntoSet
-            import dev.zacsweers.metro.Multibinds
-            import dev.zacsweers.metro.Provides
-            import dev.zacsweers.metro.SingleIn
-            import kotlin.AutoCloseable
-            import kotlin.OptIn
-            import kotlin.Unit
-            import kotlin.collections.Set
-            import kotlinx.coroutines.launch
-
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
-            @GraphExtension(
-              scope = TestRoute::class,
-              additionalScopes = [],
-            )
-            public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
-
-              @ForScope(TestRoute::class)
-              public val platformNavigator: PlatformNavigator
-
-              public val stackEntry: StackEntry<TestRoute>
-
-              @ForScope(TestRoute::class)
-              public val closeables: Set<AutoCloseable>
-
-              @Multibinds(allowEmpty = true)
-              @ForScope(TestRoute::class)
-              public fun bindCloseables(): Set<AutoCloseable>
-
-              override fun close() {
-                closeables.forEach {
-                  it.close()
-                }
-              }
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
-
-              @Provides
-              public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
-
-              @Provides
-              @SingleIn(TestRoute::class)
-              @ForScope(TestRoute::class)
-              public fun providePlatformNavigator(hostNavigator: HostNavigator, @ForScope(TestRoute::class) destinationNavigator: DestinationNavigator = DefaultDestinationNavigator(hostNavigator)): PlatformNavigator = destinationNavigator
-
-              @Provides
-              public fun provideDestinationNavigator2(hostNavigator: HostNavigator, stackEntry: StackEntry<TestRoute>): DestinationNavigator2 = hostNavigator.destinationNavigator(stackEntry)
-
-              @Provides
-              @ForScope(TestRoute::class)
-              public fun provideStackEntryState(stackEntry: StackEntry<TestRoute>): StackEntryState = stackEntry.state
-
-              @ContributesTo(TestParentRoute::class)
-              @GraphExtension.Factory
-              public interface Factory {
-                public fun createKhonshuTestGraph(@Provides stackEntry: StackEntry<TestRoute>): KhonshuTestGraph
-              }
-            }
-
-            @OptIn(InternalCodegenApi::class)
-            public object KhonshuTestGraphProvider : DestinationGraphProvider<TestRoute, KhonshuTestGraph> {
-              @OptIn(InternalNavigationCodegenApi::class)
-              override fun provide(
-                entry: StackEntry<TestRoute>,
-                snapshot: StackSnapshot,
-                provider: HostGraphProvider,
-              ): KhonshuTestGraph = getGraphFromParentRoute(entry, snapshot, provider, TestParentRoute::class) { factory: KhonshuTestGraph.Factory ->
-                factory.createKhonshuTestGraph(entry)
-              }
-            }
-
-            @Composable
-            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
-            public fun KhonshuTest(snapshot: StackSnapshot, entry: StackEntry<TestRoute>) {
-              val provider = LocalHostGraphProvider.current
-              val graph = remember(entry, snapshot, provider) {
-                KhonshuTestGraphProvider.provide(entry, snapshot, provider)
-              }
-
-              KhonshuTest(graph)
-
-              PlatformNavigatorEffect(graph.platformNavigator)
-            }
-
-            @Composable
-            @OptIn(InternalCodegenApi::class)
-            private fun KhonshuTest(graph: KhonshuTestGraph) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  sendAction = sendAction,
-                )
-              }
-            }
-
-            @OptIn(InternalCodegenApi::class)
-            @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
-              @Provides
-              @IntoSet
-              @OptIn(InternalNavigationCodegenApi::class)
-              public fun provideTestNavDestination(): NavDestination<*> = ScreenDestination<TestRoute, TestParentRoute>(KhonshuTestGraphProvider) { snapshot, route ->
-                KhonshuTest(snapshot, route)
-              }
-            }
-
-            """.trimIndent()
-
-        test(withoutSendAction, "com/test/Test.kt", source, expected)
-    }
-
-    @Test
-    fun `generates code for ComposeScreenData with FlowReduxStateMachineFactory`() {
-        val withFactory = data.copy(
-            stateMachine = ClassName("com.test", "TestStateMachineFactory"),
-            stateMachineClass = ClassName("com.freeletics.flowredux2", "FlowReduxStateMachineFactory"),
-        )
-
-        @Language("kotlin")
-        val source =
-            """
-            package com.test
-
-            import androidx.compose.runtime.Composable
-            import com.freeletics.khonshu.codegen.NavDestination
-            import com.test.destination.TestDestinationScope
-            import com.test.parent.TestParentRoute
-
-            @NavDestination(
-              route = TestRoute::class,
-              parentScope = TestParentRoute::class,
               stateMachine = TestStateMachineFactory::class,
               destinationScope = TestDestinationScope::class,
             )
@@ -1216,7 +823,6 @@ internal class DestinationCodegenTest {
             @Suppress("unused_parameter")
             public fun Test(
               state: TestState,
-              sendAction: (TestAction) -> Unit
             ) {}
             """.trimIndent()
 
@@ -1342,9 +948,181 @@ internal class DestinationCodegenTest {
               val stateMachineFactory = remember { graph.testStateMachineFactory }
               val stateMachine = stateMachineFactory.produceStateMachine()
               val currentState = stateMachine.state.value
-              val sendAction = stateMachine.dispatchAction
               Test(
                 state = currentState,
+              )
+            }
+
+            @OptIn(InternalCodegenApi::class)
+            @ContributesTo(TestDestinationScope::class)
+            public interface KhonshuTestNavDestinationGraph {
+              public val destinations: Set<NavDestination<*>>
+
+              @Provides
+              @IntoSet
+              @OptIn(InternalNavigationCodegenApi::class)
+              public fun provideTestNavDestination(): NavDestination<*> = ScreenDestination<TestRoute, TestParentRoute>(KhonshuTestGraphProvider) { snapshot, route ->
+                KhonshuTest(snapshot, route)
+              }
+            }
+
+            """.trimIndent()
+
+        test(withoutSendAction, "com/test/Test.kt", source, expected)
+    }
+
+    @Test
+    fun `generates code for ComposeScreenData without state`() {
+        val withoutSendAction = data.copy(
+            stateParameter = null,
+        )
+
+        @Language("kotlin")
+        val source =
+            """
+            package com.test
+
+            import androidx.compose.runtime.Composable
+            import com.freeletics.khonshu.codegen.NavDestination
+            import com.test.destination.TestDestinationScope
+            import com.test.parent.TestParentRoute
+
+            @NavDestination(
+              route = TestRoute::class,
+              parentScope = TestParentRoute::class,
+              stateMachine = TestStateMachineFactory::class,
+              destinationScope = TestDestinationScope::class,
+            )
+            @Composable
+            @Suppress("unused_parameter")
+            public fun Test(
+              sendAction: (TestAction) -> Unit
+            ) {}
+            """.trimIndent()
+
+        @Language("kotlin")
+        val expected =
+            """
+            package com.test
+
+            import androidx.compose.runtime.Composable
+            import androidx.compose.runtime.remember
+            import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
+            import com.freeletics.khonshu.codegen.`internal`.DestinationGraphProvider
+            import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
+            import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
+            import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
+            import com.freeletics.khonshu.codegen.`internal`.getGraphFromParentRoute
+            import com.freeletics.khonshu.navigation.DestinationNavigator
+            import com.freeletics.khonshu.navigation.DestinationNavigator2
+            import com.freeletics.khonshu.navigation.HostNavigator
+            import com.freeletics.khonshu.navigation.NavDestination
+            import com.freeletics.khonshu.navigation.PlatformNavigator
+            import com.freeletics.khonshu.navigation.PlatformNavigatorEffect
+            import com.freeletics.khonshu.navigation.ScreenDestination
+            import com.freeletics.khonshu.navigation.StackEntryState
+            import com.freeletics.khonshu.navigation.`internal`.DefaultDestinationNavigator
+            import com.freeletics.khonshu.navigation.`internal`.InternalNavigationCodegenApi
+            import com.freeletics.khonshu.navigation.`internal`.StackEntry
+            import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
+            import com.test.destination.TestDestinationScope
+            import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.ContributesTo
+            import dev.zacsweers.metro.ForScope
+            import dev.zacsweers.metro.GraphExtension
+            import dev.zacsweers.metro.IntoSet
+            import dev.zacsweers.metro.Multibinds
+            import dev.zacsweers.metro.Provides
+            import dev.zacsweers.metro.SingleIn
+            import kotlin.AutoCloseable
+            import kotlin.OptIn
+            import kotlin.collections.Set
+            
+            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            @GraphExtension(
+              scope = TestRoute::class,
+              additionalScopes = [],
+            )
+            public interface KhonshuTestGraph : AutoCloseable {
+              public val testStateMachineFactory: TestStateMachineFactory
+
+              @ForScope(TestRoute::class)
+              public val platformNavigator: PlatformNavigator
+
+              public val stackEntry: StackEntry<TestRoute>
+
+              @ForScope(TestRoute::class)
+              public val closeables: Set<AutoCloseable>
+
+              @Multibinds(allowEmpty = true)
+              @ForScope(TestRoute::class)
+              public fun bindCloseables(): Set<AutoCloseable>
+
+              override fun close() {
+                closeables.forEach {
+                  it.close()
+                }
+              }
+
+              @Provides
+              @ForScope(TestRoute::class)
+              public fun provideSavedStateHandle(stackEntry: StackEntry<TestRoute>): SavedStateHandle = stackEntry.savedStateHandle
+
+              @Provides
+              public fun provideRoute(stackEntry: StackEntry<TestRoute>): TestRoute = stackEntry.route
+
+              @Provides
+              @SingleIn(TestRoute::class)
+              @ForScope(TestRoute::class)
+              public fun providePlatformNavigator(hostNavigator: HostNavigator, @ForScope(TestRoute::class) destinationNavigator: DestinationNavigator = DefaultDestinationNavigator(hostNavigator)): PlatformNavigator = destinationNavigator
+
+              @Provides
+              public fun provideDestinationNavigator2(hostNavigator: HostNavigator, stackEntry: StackEntry<TestRoute>): DestinationNavigator2 = hostNavigator.destinationNavigator(stackEntry)
+
+              @Provides
+              @ForScope(TestRoute::class)
+              public fun provideStackEntryState(stackEntry: StackEntry<TestRoute>): StackEntryState = stackEntry.state
+
+              @ContributesTo(TestParentRoute::class)
+              @GraphExtension.Factory
+              public interface Factory {
+                public fun createKhonshuTestGraph(@Provides stackEntry: StackEntry<TestRoute>): KhonshuTestGraph
+              }
+            }
+
+            @OptIn(InternalCodegenApi::class)
+            public object KhonshuTestGraphProvider : DestinationGraphProvider<TestRoute, KhonshuTestGraph> {
+              @OptIn(InternalNavigationCodegenApi::class)
+              override fun provide(
+                entry: StackEntry<TestRoute>,
+                snapshot: StackSnapshot,
+                provider: HostGraphProvider,
+              ): KhonshuTestGraph = getGraphFromParentRoute(entry, snapshot, provider, TestParentRoute::class) { factory: KhonshuTestGraph.Factory ->
+                factory.createKhonshuTestGraph(entry)
+              }
+            }
+
+            @Composable
+            @OptIn(InternalCodegenApi::class, InternalNavigationCodegenApi::class)
+            public fun KhonshuTest(snapshot: StackSnapshot, entry: StackEntry<TestRoute>) {
+              val provider = LocalHostGraphProvider.current
+              val graph = remember(entry, snapshot, provider) {
+                KhonshuTestGraphProvider.provide(entry, snapshot, provider)
+              }
+
+              KhonshuTest(graph)
+
+              PlatformNavigatorEffect(graph.platformNavigator)
+            }
+
+            @Composable
+            @OptIn(InternalCodegenApi::class)
+            private fun KhonshuTest(graph: KhonshuTestGraph) {
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val sendAction = stateMachine.dispatchAction
+              Test(
                 sendAction = sendAction,
               )
             }
@@ -1364,6 +1142,6 @@ internal class DestinationCodegenTest {
 
             """.trimIndent()
 
-        test(withFactory, "com/test/Test.kt", source, expected)
+        test(withoutSendAction, "com/test/Test.kt", source, expected)
     }
 }

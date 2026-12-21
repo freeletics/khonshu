@@ -1,9 +1,9 @@
 package com.freeletics.sample.screenwithresult
 
-import com.freeletics.khonshu.statemachine.StateMachine
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 import dev.zacsweers.metro.Inject
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 data class ScreenWithResultState(val data: String)
 
@@ -14,16 +14,18 @@ sealed interface ScreenWithResultAction {
 }
 
 @Inject
+@OptIn(ExperimentalCoroutinesApi::class)
 class ScreenWithResultStateMachine(
     private val navigator: ScreenWithResultNavigator,
-) : StateMachine<ScreenWithResultState, ScreenWithResultAction> {
-    private val _state = MutableStateFlow(ScreenWithResultState(data = ""))
-    override val state: Flow<ScreenWithResultState> = _state
+) : FlowReduxStateMachineFactory<ScreenWithResultState, ScreenWithResultAction>() {
+    init {
+        initializeWith { ScreenWithResultState(data = "") }
 
-    override suspend fun dispatch(action: ScreenWithResultAction) {
-        when (action) {
-            ScreenWithResultAction.DeliverResult -> navigator.deliverResult(_state.value.data)
-            is ScreenWithResultAction.UpdateResult -> _state.emit(ScreenWithResultState(action.data))
+        spec {
+            inState<ScreenWithResultState> {
+                on<ScreenWithResultAction.UpdateResult> { action -> mutate { copy(data = action.data) } }
+                onActionEffect<ScreenWithResultAction.DeliverResult> { navigator.deliverResult(snapshot.data) }
+            }
         }
     }
 }

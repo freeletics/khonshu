@@ -1,9 +1,9 @@
 package com.freeletics.sample.bottomsheet
 
-import com.freeletics.khonshu.statemachine.StateMachine
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 import dev.zacsweers.metro.Inject
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 sealed interface BottomSheetState
 
@@ -14,14 +14,17 @@ sealed interface BottomSheetAction {
 }
 
 @Inject
+@OptIn(ExperimentalCoroutinesApi::class)
 class BottomSheetStateMachine(
     private val navigator: BottomSheetNavigator,
-) : StateMachine<BottomSheetState, BottomSheetAction> {
-    override val state: Flow<BottomSheetState> = flowOf(Init)
+) : FlowReduxStateMachineFactory<BottomSheetState, BottomSheetAction>() {
+    init {
+        initializeWith { Init }
 
-    override suspend fun dispatch(action: BottomSheetAction) {
-        when (action) {
-            BottomSheetAction.DismissRequested -> navigator.navigateBack()
+        spec {
+            inState<BottomSheetState> {
+                onActionEffect<BottomSheetAction.DismissRequested> { navigator.navigateBack() }
+            }
         }
     }
 }

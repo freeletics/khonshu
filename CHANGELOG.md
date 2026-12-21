@@ -3,6 +3,23 @@ Change Log
 
 ## UNRELEASED
 
+### Codegen
+
+- **Breaking**: The `stateMachine` parameter of `@NavDestination`, `@NavHostActivity`, `@NavHostWindow`
+  and `@NavHostViewController` now needs to be a FlowRedux 2 `FlowReduxStateMachineFactory`.
+  Classes implementing `StateMachine` are not supported anymore.
+- The generated composables always use `produceStateMachine()`. State collection is no longer paused
+  while the lifecycle is below `RESUMED` and the composable is always called with the initial state
+  instead of waiting for the first emission.
+- `codegen-runtime` no longer exposes `state-machine`, `kotlinx-coroutines` and the `androidx.lifecycle`
+  runtime and compose artifacts as `api` dependencies.
+
+### State Machine
+
+- **Breaking**: Removed the `state-machine`, `state-machine-testing` and `state-machine-legacy` artifacts.
+  Use [FlowRedux 2](https://freeletics.github.io/FlowRedux/) instead, its `FlowReduxStateMachineFactory`
+  provides `launchIn` and `shareIn` for tests.
+
 ## 0.40.0 (2026-11-17)
 
 - Update AGP to 9.5.1.

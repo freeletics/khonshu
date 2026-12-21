@@ -15,7 +15,6 @@ internal val activityScope = ClassName("com.freeletics.khonshu.codegen", "Activi
 internal val appScope = ClassName("dev.zacsweers.metro", "AppScope")
 
 // Codegen Internal API
-internal val asComposeState = MemberName("com.freeletics.khonshu.codegen.internal", "asComposeState")
 internal val InternalCodegenApi = ClassName("com.freeletics.khonshu.codegen.internal", "InternalCodegenApi")
 internal val getGraph = MemberName("com.freeletics.khonshu.codegen.internal", "getGraph")
 internal val getGraphFromRoute = MemberName("com.freeletics.khonshu.codegen.internal", "getGraphFromParentRoute")
@@ -69,7 +68,6 @@ internal val simpleNavHostLambda = LambdaTypeName.get(
 )
 
 // StateMachine
-internal val khonshuStateMachine = ClassName("com.freeletics.khonshu.statemachine", "StateMachine")
 internal val stateMachineFactory = ClassName("com.freeletics.flowredux2", "FlowReduxStateMachineFactory")
 internal val produceStateMachine = MemberName("com.freeletics.flowredux2", "produceStateMachine")
 
@@ -79,9 +77,6 @@ internal val optIn = ClassName("kotlin", "OptIn")
 internal val function1 = ClassName("kotlin", "Function1")
 internal val function2 = ClassName("kotlin", "Function2")
 internal val function3 = ClassName("kotlin", "Function3")
-
-// Coroutines
-internal val launch = MemberName("kotlinx.coroutines", "launch")
 
 // AndroidX
 internal val setContent = MemberName("androidx.activity.compose", "setContent")
@@ -93,7 +88,6 @@ internal val getValue = MemberName("androidx.compose.runtime", "getValue")
 internal val remember = MemberName("androidx.compose.runtime", "remember")
 internal val retain = MemberName("androidx.compose.runtime.retain", "retain")
 internal val compositionLocalProvider = MemberName("androidx.compose.runtime", "CompositionLocalProvider")
-internal val rememberCoroutineScope = MemberName("androidx.compose.runtime", "rememberCoroutineScope")
 internal val window = MemberName("androidx.compose.ui.window", "Window")
 internal val composeUiViewController = MemberName("androidx.compose.ui.window", "ComposeUIViewController")
 internal val uiViewController = ClassName("platform.UIKit", "UIViewController")

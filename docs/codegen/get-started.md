@@ -45,11 +45,18 @@ internal fun ExampleUi(
 
 The generated `KhonshuExampleUi` function will use the generated graph, the
 annotated composable as well as the `stateMachine` parameter from the
-annotation. It will automatically hook up the
-state machine with the composable so that the state from the state machine
+annotation. The state machine has to extend `FlowReduxStateMachineFactory` from
+[FlowRedux 2](https://freeletics.github.io/FlowRedux/) and the app needs to depend on it:
+
+```groovy
+implementation("com.freeletics.flowredux2:flowredux:<latest-version>")
+```
+
+The generated composable will use the generated graph to obtain the state machine
+factory and call `produceStateMachine()` on it. It will automatically hook up
+the state machine with the composable so that the state from the state machine
 is passed to the composable and actions from the latter are sent back to the
-state machine. The generated composable will use the generated graph
-to obtain the state machine.
+state machine.
 
 
 ## Generated graph
@@ -139,8 +146,14 @@ internal class ExampleStateMachine(
     val savedStateHandle: SavedStateHandle, // a saved state handle tied to this screen
     val repository: ExampleRepository, // a repository that was provided somewhere in the app
     val navigator: ExampleNavigator,
-) : StateMachine<ExampleState, ExampleAction> {
-    // ...
+) : FlowReduxStateMachineFactory<ExampleState, ExampleAction>() {
+    init {
+        initializeWith { ExampleState.Loading }
+
+        spec {
+            // ...
+        }
+    }
 }
 
 @Inject
