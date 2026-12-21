@@ -24,6 +24,10 @@ Change Log
   of entries with a `NavRoot` route. A route that is shown as an overlay can't be the root of a
   back stack, `showRoot`, `switchBackStack`, `replaceAllBackStacks`, the start destination and
   `DeepLink(root)` throw an `IllegalArgumentException` for it.
+- **Breaking:** Removed the deprecated `NavRoot` and `BaseRoute` type aliases, Kotlin code that still
+  uses them needs to use `NavRoute` instead. See the
+  [migration guide](https://freeletics.github.io/khonshu/navigation/migration-nav-route/) for the
+  steps and the behavior changes to check.
 
 ### Navigation Testing
 
@@ -35,6 +39,8 @@ Change Log
 - `@NavDestination(route = ...)`, the start destination of generated hosts and the destination
   changed callback of `SimpleNavHost` use `NavRoute`. Parent routes and `navHost` parameters that
   still use `NavRoot` and `BaseRoute` keep working.
+- Parent routes and `navHost` parameters can't use `NavRoot` and `BaseRoute` anymore since they were
+  removed, use `NavRoute` instead.
 
 ## 0.40.0 (2026-11-17)
 

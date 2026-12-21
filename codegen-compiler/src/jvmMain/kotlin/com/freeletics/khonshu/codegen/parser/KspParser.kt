@@ -232,7 +232,7 @@ private fun KSValueParameter.toComposableParameter(condition: (TypeName) -> Bool
 private fun KSFunctionDeclaration.navHostParameter(logger: KSPLogger): ComposableParameter? {
     val parameter = getParameterWithType(simpleNavHost)
         ?: getParameterWithType(simpleNavHostParameterized)
-        // the lambda can use type aliases, for example the deprecated NavRoot and BaseRoute for NavRoute
+        // the lambda can use type aliases, for example a user defined alias of NavRoute
         ?: getParameter { it.expandTypeAliases().functionToLambda() == simpleNavHostLambda }
     if (parameter == null) {
         logger.error("Could not find a NavHost parameter with type $simpleNavHost")

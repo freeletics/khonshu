@@ -15,8 +15,6 @@ public class TestRoute : NavRoute
 
 public class TestOverlayRoute : NavRoute, Overlay
 
-public class TestRoot : NavRoute
-
 public class TestStateMachine : FooStateMachine<TestAction, TestState>() {
     override val state: Flow<TestState>
         get() = throw UnsupportedOperationException("Not implemented")

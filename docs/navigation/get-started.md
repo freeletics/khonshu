@@ -48,8 +48,8 @@ data class DetailScreenRoute(
 !!!note
 
     The start destination and each bottom navigation tab use `NavRoute` too. A screen can
-    start a back stack or be pushed onto an existing one. `NavRoot` and `BaseRoute` are
-    deprecated, see the [migration guide](migration-nav-route.md).
+    start a back stack or be pushed onto an existing one. `NavRoot` and `BaseRoute` have been
+    removed, see the [migration guide](migration-nav-route.md) if you still use them.
 
 
 ### NavDestination

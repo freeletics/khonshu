@@ -29,7 +29,7 @@ Calling `navigateTo(HomeTab)` pushes a new entry even if `HomeTab` is already th
 
 !!!note
 
-    `NavRoot` and `BaseRoute` are deprecated type aliases of `NavRoute`. See the
+    `NavRoot` and `BaseRoute` have been removed in favor of `NavRoute`. See the
     [migration guide](migration-nav-route.md) for how to replace them and what to check.
 
 ## Navigation

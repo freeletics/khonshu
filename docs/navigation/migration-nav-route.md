@@ -1,7 +1,6 @@
 # Migrating from NavRoot and BaseRoute to NavRoute
 
-`NavRoot` and `BaseRoute` are deprecated and will be removed in a future
-release. `NavRoute` replaces both of them:
+`NavRoot` and `BaseRoute` have been removed. `NavRoute` replaces both of them:
 
 - Any `NavRoute` can be the first screen of a back stack or be pushed onto one.
   There is no separate interface for the start of a back stack anymore.
@@ -13,28 +12,26 @@ release. `NavRoute` replaces both of them:
 - The start destination that a generated host reads from the dependency graph
   is a `NavRoute`.
 
-To allow migrating step by step, `NavRoot` and `BaseRoute` still exist as
-deprecated Kotlin type aliases of `NavRoute`. Existing source code keeps
-compiling and every use shows a deprecation warning with a quick fix. Old and
-new code can be mixed, for example a `NavRoot` and a `NavRoute` can both start a
-back stack and both can be passed to the same navigator.
+For a while `NavRoot` and `BaseRoute` were kept as deprecated Kotlin type aliases
+of `NavRoute` to allow migrating step by step. Those aliases are gone now, so
+code that still uses `NavRoot` or `BaseRoute` doesn't compile anymore.
 
 Follow the migration steps as indicated below:
 
 - [Recompile everything](#recompile-everything)
-- [Replace the deprecated types](#replace-the-deprecated-types)
+- [Replace the removed types](#replace-the-removed-types)
 - [Check type checks and when expressions](#check-type-checks-and-when-expressions)
 - [Check the behavior changes](#behavior-changes)
 
 ## Recompile everything
 
-The aliases only exist in Kotlin source code. The `NavRoot` and `BaseRoute`
-classes are not part of the compiled artifacts anymore and the signatures that
-used them changed. This makes the release **binary incompatible** with code that
-was compiled against an older version:
+The `NavRoot` and `BaseRoute` classes are not part of the compiled artifacts
+anymore and the signatures that used them changed. This makes Khonshu **binary
+incompatible** with code that was compiled against a version that still had them
+as classes:
 
 - The app and all of its modules have to be recompiled.
-- Libraries that use Khonshu navigation and were compiled against an older
+- Libraries that use Khonshu navigation and were compiled against such a
   version don't work with this one, they fail at runtime, for example with a
   `NoClassDefFoundError` for `NavRoot` or a `NoSuchMethodError`. They need to be
   built again with this version.
@@ -42,22 +39,27 @@ was compiled against an older version:
   `BaseRoute` don't match anything anymore. Use `NavRoute` instead. The rules
   that are shipped with Khonshu already do.
 
-## Replace the deprecated types
+Code that was compiled while `NavRoot` and `BaseRoute` were deprecated type
+aliases is not affected by this, since type aliases don't exist in compiled
+code. Its source still has to be changed as described below.
+
+## Replace the removed types
 
 1. Replace each `NavRoot` and `BaseRoute` with `NavRoute`, including the
-   imports. The quick fix of the deprecation warning does this, a search and
-   replace works as well.
-2. Fix the compile errors that this can cause because both names are now the
+   imports. A search and replace works. In a version that still has the
+   deprecated type aliases the quick fix of the deprecation warning does this as
+   well.
+2. Fix the compile errors that this can cause because both names become the
    same type:
     - A type that has both as supertypes, like `HomeTab : NavRoot, NavRoute`,
       fails with `A supertype appears twice.` Remove one of them.
     - Functions that are overloaded on `NavRoot`, `NavRoute` or `BaseRoute` fail
       with `Conflicting overloads`. Merge them.
-3. Check the dependency injection setup. `NavRoot` and `NavRoute` are the same
-   type for dependency injection, so an existing binding for the start
-   destination, like `@Provides fun provideRoot(): NavRoot = HomeTab`, keeps
-   working. Don't bind both of them in the same graph, that would be a
-   duplicate binding.
+3. Check the dependency injection setup. The start destination that a generated
+   host reads from the graph is a `NavRoute`, so a binding like
+   `@Provides fun provideRoot(): NavRoot = HomeTab` has to provide a `NavRoute`.
+   Don't bind both a `NavRoot` and a `NavRoute` in the same graph, after the
+   replacement that would be a duplicate binding.
 
 Before:
 
@@ -103,16 +105,19 @@ object MainModule {
 }
 ```
 
-Code generation keeps recognizing the deprecated types until they are removed.
-This includes route classes that extend `NavRoot` when they are used as
-`parentScope` and `navHost` parameters whose lambda is spelled out as
-`@Composable (Modifier, ((NavRoot, BaseRoute) -> Unit)?) -> Unit`.
+The code generation needs the same replacements. Route classes that are used as
+`parentScope` have to extend `NavRoute` and a `navHost` parameter whose lambda
+is spelled out as
+`@Composable (Modifier, ((NavRoot, BaseRoute) -> Unit)?) -> Unit` has to use
+`@Composable (Modifier, ((NavRoute, NavRoute) -> Unit)?) -> Unit`.
 
 ## Check type checks and when expressions
 
-Because `NavRoot` is the same type as `NavRoute` now, `is NavRoot` is true for
-every route. **Code that uses it to find the root of a back stack still
-compiles, but it stops working.** For example:
+`NavRoot` used to be a separate type, so `is NavRoot` could be used to find the
+root of a back stack. Every route is a `NavRoute` now, which means that
+`is NavRoute` is true for every route. **Code that uses `NavRoot` to find the
+root of a back stack still compiles after replacing it with `NavRoute`, but it
+stops working.** For example, this code was written for `NavRoot`:
 
 ```kotlin
 val showBottomBar = route is NavRoot
@@ -123,12 +128,13 @@ val title = when (route) {
 }
 ```
 
-The compiler only reports the warnings `Check for instance is always 'true'`
-and `Duplicate branch condition in 'when'`. In the example `showBottomBar` is
-always `true` and `title` is always `"Root"`. `BaseRoute` was `sealed` and is
-not anymore, but a `when` with the branches above is still exhaustive.
+With `NavRoot` replaced by `NavRoute` the compiler only reports the warnings
+`Check for instance is always 'true'` and
+`Duplicate branch condition in 'when'`. `showBottomBar` is always `true` and
+`title` is always `"Root"`.
 
-Look for these usages and don't ignore these warnings:
+Look for these usages before replacing the types and don't ignore these warnings
+afterwards:
 
 - `is NavRoot`, `!is NavRoot` and `as? NavRoot`
 - `filterIsInstance<NavRoot>()`, `NavRoot::class.isInstance(...)` and similar
