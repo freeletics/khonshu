@@ -99,6 +99,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -209,9 +210,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -286,6 +286,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackEntry
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import dev.zacsweers.metro.AppScope
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -396,9 +397,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(AppScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -476,6 +476,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -586,9 +587,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -685,6 +685,7 @@ internal class DestinationCodegenTest {
             import com.test.destination.TestDestinationScope
             import com.test.other.TestClass2
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -814,9 +815,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTest2NavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTest2NavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -887,6 +887,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -990,9 +991,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -1064,6 +1064,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -1173,9 +1174,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)
@@ -1248,6 +1248,7 @@ internal class DestinationCodegenTest {
             import com.freeletics.khonshu.navigation.`internal`.StackSnapshot
             import com.test.destination.TestDestinationScope
             import com.test.parent.TestParentRoute
+            import dev.zacsweers.metro.BindingContainer
             import dev.zacsweers.metro.ContributesTo
             import dev.zacsweers.metro.ForScope
             import dev.zacsweers.metro.GraphExtension
@@ -1351,9 +1352,8 @@ internal class DestinationCodegenTest {
 
             @OptIn(InternalCodegenApi::class)
             @ContributesTo(TestDestinationScope::class)
-            public interface KhonshuTestNavDestinationGraph {
-              public val destinations: Set<NavDestination<*>>
-
+            @BindingContainer
+            public object KhonshuTestNavDestinationGraph {
               @Provides
               @IntoSet
               @OptIn(InternalNavigationCodegenApi::class)

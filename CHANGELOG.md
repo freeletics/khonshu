@@ -3,6 +3,12 @@ Change Log
 
 ## UNRELEASED
 
+### Codegen
+
+- Generated destination contributions are now `@BindingContainer` objects instead of interfaces.
+  Apps that call the inherited `graph.destinations` accessor directly should declare their own
+  accessor.
+
 ## 0.40.0 (2026-11-17)
 
 - Update AGP to 9.5.1.
