@@ -13,7 +13,7 @@ dependencies {
     commonMainApi(libs.androidx.lifecycle.viewmodel.savedstate)
     commonMainApi(libs.coroutines)
     commonMainApi(libs.khonshu.navigation)
-    commonMainApi(libs.khonshu.statemachine)
+    commonMainApi(libs.flowredux)
     commonMainApi(projects.feature.screenWithResult.nav)
 
     commonMainImplementation(libs.compose.ui)

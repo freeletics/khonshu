@@ -8,7 +8,6 @@ public abstract interface class com/freeletics/khonshu/codegen/BaseData {
 	public abstract fun getScope ()Lcom/squareup/kotlinpoet/ClassName;
 	public abstract fun getSendActionParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public abstract fun getStateMachine ()Lcom/squareup/kotlinpoet/ClassName;
-	public abstract fun getStateMachineClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public abstract fun getStateParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 }
 
@@ -26,19 +25,18 @@ public final class com/freeletics/khonshu/codegen/ComposableParameter {
 }
 
 public final class com/freeletics/khonshu/codegen/DestinationData : com/freeletics/khonshu/codegen/BaseData {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component4 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component5 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component6 ()Lcom/freeletics/khonshu/codegen/Navigation;
-	public final fun component7 ()Lcom/squareup/kotlinpoet/ClassName;
+	public final fun component7 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component8 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun component9 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/DestinationData;
-	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/DestinationData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/DestinationData;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/DestinationData;
+	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/DestinationData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/Navigation;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/DestinationData;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdditionalScopes ()Ljava/util/List;
 	public fun getBaseName ()Ljava/lang/String;
@@ -49,27 +47,25 @@ public final class com/freeletics/khonshu/codegen/DestinationData : com/freeleti
 	public fun getScope ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getSendActionParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun getStateMachine ()Lcom/squareup/kotlinpoet/ClassName;
-	public fun getStateMachineClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getStateParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/freeletics/khonshu/codegen/HostActivityData : com/freeletics/khonshu/codegen/HostData {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun component11 ()Ljava/util/List;
+	public final fun component10 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component4 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component5 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component6 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component7 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun component8 ()Lcom/squareup/kotlinpoet/ClassName;
+	public final fun component8 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component9 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostActivityData;
-	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostActivityData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostActivityData;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostActivityData;
+	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostActivityData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostActivityData;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActivityBaseClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getAdditionalScopes ()Ljava/util/List;
@@ -82,7 +78,6 @@ public final class com/freeletics/khonshu/codegen/HostActivityData : com/freelet
 	public fun getScope ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getSendActionParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun getStateMachine ()Lcom/squareup/kotlinpoet/ClassName;
-	public fun getStateMachineClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getStateParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -93,19 +88,18 @@ public abstract interface class com/freeletics/khonshu/codegen/HostData : com/fr
 }
 
 public final class com/freeletics/khonshu/codegen/HostViewControllerData : com/freeletics/khonshu/codegen/HostData {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component4 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component5 ()Lcom/squareup/kotlinpoet/ClassName;
-	public final fun component6 ()Lcom/squareup/kotlinpoet/ClassName;
+	public final fun component6 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component7 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component8 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun component9 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostViewControllerData;
-	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostViewControllerData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostViewControllerData;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostViewControllerData;
+	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostViewControllerData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostViewControllerData;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdditionalScopes ()Ljava/util/List;
 	public fun getBaseName ()Ljava/lang/String;
@@ -117,26 +111,24 @@ public final class com/freeletics/khonshu/codegen/HostViewControllerData : com/f
 	public fun getScope ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getSendActionParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun getStateMachine ()Lcom/squareup/kotlinpoet/ClassName;
-	public fun getStateMachineClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getStateParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/freeletics/khonshu/codegen/HostWindowData : com/freeletics/khonshu/codegen/HostData {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component4 ()Lcom/squareup/kotlinpoet/ClassName;
 	public final fun component5 ()Lcom/squareup/kotlinpoet/ClassName;
-	public final fun component6 ()Lcom/squareup/kotlinpoet/ClassName;
+	public final fun component6 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component7 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public final fun component8 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun component9 ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostWindowData;
-	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostWindowData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostWindowData;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;)Lcom/freeletics/khonshu/codegen/HostWindowData;
+	public static synthetic fun copy$default (Lcom/freeletics/khonshu/codegen/HostWindowData;Ljava/lang/String;Ljava/lang/String;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/squareup/kotlinpoet/ClassName;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Lcom/freeletics/khonshu/codegen/ComposableParameter;Ljava/util/List;ILjava/lang/Object;)Lcom/freeletics/khonshu/codegen/HostWindowData;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdditionalScopes ()Ljava/util/List;
 	public fun getBaseName ()Ljava/lang/String;
@@ -148,7 +140,6 @@ public final class com/freeletics/khonshu/codegen/HostWindowData : com/freeletic
 	public fun getScope ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getSendActionParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun getStateMachine ()Lcom/squareup/kotlinpoet/ClassName;
-	public fun getStateMachineClass ()Lcom/squareup/kotlinpoet/ClassName;
 	public fun getStateParameter ()Lcom/freeletics/khonshu/codegen/ComposableParameter;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

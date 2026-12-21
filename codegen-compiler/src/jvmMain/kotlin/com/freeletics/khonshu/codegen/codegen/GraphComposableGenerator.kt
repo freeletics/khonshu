@@ -2,16 +2,12 @@ package com.freeletics.khonshu.codegen.codegen
 
 import com.freeletics.khonshu.codegen.BaseData
 import com.freeletics.khonshu.codegen.HostData
-import com.freeletics.khonshu.codegen.util.asComposeState
 import com.freeletics.khonshu.codegen.util.composable
-import com.freeletics.khonshu.codegen.util.khonshuStateMachine
-import com.freeletics.khonshu.codegen.util.launch
 import com.freeletics.khonshu.codegen.util.navHostParameter
 import com.freeletics.khonshu.codegen.util.optIn
 import com.freeletics.khonshu.codegen.util.produceStateMachine
 import com.freeletics.khonshu.codegen.util.propertyName
 import com.freeletics.khonshu.codegen.util.remember
-import com.freeletics.khonshu.codegen.util.rememberCoroutineScope
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier.PRIVATE
@@ -21,7 +17,7 @@ internal val Generator<out BaseData>.composableName
 
 /**
  * The inner Composable is used for both NavDestinations and Activities.
- * Receives the graph, will do the StateMachine set up and then calls
+ * Receives the graph, will do the FlowReduxStateMachineFactory set up and then calls
  * the annotated composable with all required parameters.
  */
 internal class GraphComposableGenerator(
@@ -50,30 +46,13 @@ internal class GraphComposableGenerator(
                 }
             }
             .apply {
-                if (data.stateMachineClass == khonshuStateMachine) {
-                    addStatement("val stateMachine = %M { graph.%L }", remember, data.stateMachine.propertyName)
-                    if (data.sendActionParameter != null) {
-                        addStatement("val scope = %M()", rememberCoroutineScope)
-                            .beginControlFlow(
-                                "val sendAction: %T = %M(stateMachine, scope)",
-                                data.sendActionParameter!!.typeName,
-                                remember,
-                            )
-                            .addStatement("{ scope.%M { stateMachine.dispatch(it) } }", launch)
-                            .endControlFlow()
-                    }
-                    addStatement("val state = stateMachine.%M()", asComposeState)
-                    addStatement("val currentState = state.value")
-                    beginControlFlow("if (currentState != null)")
-                } else {
-                    addStatement("val stateMachineFactory = %M { graph.%L }", remember, data.stateMachine.propertyName)
-                    addStatement("val stateMachine = stateMachineFactory.%M()", produceStateMachine)
-                    if (data.stateParameter != null) {
-                        addStatement("val currentState = stateMachine.state.value")
-                    }
-                    if (data.sendActionParameter != null) {
-                        addStatement("val sendAction = stateMachine.dispatchAction")
-                    }
+                addStatement("val stateMachineFactory = %M { graph.%L }", remember, data.stateMachine.propertyName)
+                addStatement("val stateMachine = stateMachineFactory.%M()", produceStateMachine)
+                if (data.stateParameter != null) {
+                    addStatement("val currentState = stateMachine.state.value")
+                }
+                if (data.sendActionParameter != null) {
+                    addStatement("val sendAction = stateMachine.dispatchAction")
                 }
             }
             .addStatement("%L(", data.baseName)
@@ -96,11 +75,6 @@ internal class GraphComposableGenerator(
                 }
             }
             .addStatement(")")
-            .apply {
-                if (data.stateMachineClass == khonshuStateMachine) {
-                    endControlFlow()
-                }
-            }
             .build()
     }
 }

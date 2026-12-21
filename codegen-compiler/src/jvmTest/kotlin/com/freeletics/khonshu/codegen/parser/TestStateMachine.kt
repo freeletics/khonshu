@@ -1,9 +1,12 @@
 package com.freeletics.khonshu.codegen.parser
 
-import com.freeletics.flowredux.dsl.FlowReduxStateMachine
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 
-@OptIn(ExperimentalCoroutinesApi::class)
 public abstract class TestStateMachine<S : Any, A : Any>(
     initial: S,
-) : FlowReduxStateMachine<S, A>(initial)
+) : FlowReduxStateMachineFactory<S, A>() {
+    init {
+        initializeWith { initial }
+    }
+}

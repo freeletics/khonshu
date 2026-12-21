@@ -41,8 +41,6 @@ nav:
   - 'Helpers':
       - helpers.md
       - 'API':
-          - 'StateMachine': helpers/API/state-machine/index.html
-          - 'StateMachineTesting': helpers/API/state-machine-testing/index.html
           - 'TextResource': helpers/API/text-resource/index.html
   - changelog.md
 

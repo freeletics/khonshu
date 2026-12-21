@@ -23,12 +23,11 @@ internal class HostViewControllerCodegenTest {
         packageName = "com.test",
         scope = ClassName("com.test", "TestScreen"),
         parentScope = ClassName("com.test.parent", "TestParentScope"),
-        stateMachine = ClassName("com.test", "TestStateMachine"),
+        stateMachine = ClassName("com.test", "TestStateMachineFactory"),
         navHostParameter = ComposableParameter(
             "navHost",
             ClassName("com.freeletics.khonshu.codegen", "SimpleNavHost"),
         ),
-        stateMachineClass = ClassName("com.freeletics.khonshu.statemachine", "StateMachine"),
         stateParameter = ComposableParameter("state", ClassName("com.test", "TestState")),
         sendActionParameter = ComposableParameter(
             "sendAction",
@@ -54,7 +53,7 @@ internal class HostViewControllerCodegenTest {
             @NavHostViewController(
               scope = TestScreen::class,
               parentScope = TestParentScope::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -75,17 +74,16 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.CompositionLocalProvider
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -103,10 +101,8 @@ internal class HostViewControllerCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
-            import kotlinx.coroutines.launch
             import platform.UIKit.UIViewController
 
             @OptIn(InternalCodegenApi::class)
@@ -115,7 +111,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -200,20 +196,15 @@ internal class HostViewControllerCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph, navHost: SimpleNavHost) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()
@@ -241,7 +232,7 @@ internal class HostViewControllerCodegenTest {
 
             @NavHostViewController(
               scope = TestScreen::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -262,17 +253,16 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.CompositionLocalProvider
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -290,10 +280,8 @@ internal class HostViewControllerCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
-            import kotlinx.coroutines.launch
             import platform.UIKit.UIViewController
 
             @OptIn(InternalCodegenApi::class)
@@ -302,7 +290,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -387,20 +375,15 @@ internal class HostViewControllerCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph, navHost: SimpleNavHost) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()
@@ -448,7 +431,7 @@ internal class HostViewControllerCodegenTest {
             @NavHostViewController(
               scope = TestScreen::class,
               parentScope = TestParentScope::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -473,17 +456,16 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.CompositionLocalProvider
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -504,11 +486,9 @@ internal class HostViewControllerCodegenTest {
             import kotlin.Int
             import kotlin.OptIn
             import kotlin.String
-            import kotlin.Unit
             import kotlin.collections.Map
             import kotlin.collections.Set
             import kotlin.reflect.KClass
-            import kotlinx.coroutines.launch
             import platform.UIKit.UIViewController
 
             @OptIn(InternalCodegenApi::class)
@@ -517,7 +497,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTest2Graph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -614,24 +594,19 @@ internal class HostViewControllerCodegenTest {
               val jvmTest = remember { graph.jvmTest }
               val testSet = remember { graph.testSet }
               val testMap = remember { graph.testMap }
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test2(
-                  testClass = testClass,
-                  jvmTest = jvmTest,
-                  testSet = testSet,
-                  testMap = testMap,
-                  state = currentState,
-                  sendAction = sendAction,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test2(
+                testClass = testClass,
+                jvmTest = jvmTest,
+                testSet = testSet,
+                testMap = testMap,
+                state = currentState,
+                sendAction = sendAction,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()
@@ -660,7 +635,7 @@ internal class HostViewControllerCodegenTest {
             @NavHostViewController(
               scope = TestScreen::class,
               parentScope = TestParentScope::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -683,13 +658,13 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -717,7 +692,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -802,15 +777,13 @@ internal class HostViewControllerCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph, navHost: SimpleNavHost) {
-              val stateMachine = remember { graph.testStateMachine }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              Test(
+                state = currentState,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()
@@ -839,7 +812,7 @@ internal class HostViewControllerCodegenTest {
             @NavHostViewController(
               scope = TestScreen::class,
               parentScope = TestParentScope::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -859,17 +832,16 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.CompositionLocalProvider
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -887,10 +859,8 @@ internal class HostViewControllerCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
-            import kotlinx.coroutines.launch
             import platform.UIKit.UIViewController
 
             @OptIn(InternalCodegenApi::class)
@@ -899,7 +869,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -984,19 +954,13 @@ internal class HostViewControllerCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph, navHost: SimpleNavHost) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  sendAction = sendAction,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                sendAction = sendAction,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()
@@ -1025,7 +989,7 @@ internal class HostViewControllerCodegenTest {
             @NavHostViewController(
               scope = TestScreen::class,
               parentScope = TestParentScope::class,
-              stateMachine = TestStateMachine::class,
+              stateMachine = TestStateMachineFactory::class,
             )
             @Composable
             @Suppress("unused_parameter")
@@ -1046,17 +1010,16 @@ internal class HostViewControllerCodegenTest {
             import androidx.compose.runtime.Composable
             import androidx.compose.runtime.CompositionLocalProvider
             import androidx.compose.runtime.remember
-            import androidx.compose.runtime.rememberCoroutineScope
             import androidx.compose.runtime.retain.retain
             import androidx.compose.ui.window.ComposeUIViewController
             import androidx.lifecycle.SavedStateHandle
+            import com.freeletics.flowredux2.produceStateMachine
             import com.freeletics.khonshu.codegen.ActivityScope
             import com.freeletics.khonshu.codegen.GlobalGraphProvider
             import com.freeletics.khonshu.codegen.SimpleNavHost
             import com.freeletics.khonshu.codegen.`internal`.HostGraphProvider
             import com.freeletics.khonshu.codegen.`internal`.InternalCodegenApi
             import com.freeletics.khonshu.codegen.`internal`.LocalHostGraphProvider
-            import com.freeletics.khonshu.codegen.`internal`.asComposeState
             import com.freeletics.khonshu.navigation.HostNavigator
             import com.freeletics.khonshu.navigation.NavDestination
             import com.freeletics.khonshu.navigation.NavHost
@@ -1074,10 +1037,8 @@ internal class HostViewControllerCodegenTest {
             import dev.zacsweers.metro.SingleIn
             import kotlin.AutoCloseable
             import kotlin.OptIn
-            import kotlin.Unit
             import kotlin.collections.Set
             import kotlin.reflect.KClass
-            import kotlinx.coroutines.launch
             import platform.UIKit.UIViewController
 
             @OptIn(InternalCodegenApi::class)
@@ -1086,7 +1047,7 @@ internal class HostViewControllerCodegenTest {
               additionalScopes = [ActivityScope::class],
             )
             public interface KhonshuTestGraph : AutoCloseable {
-              public val testStateMachine: TestStateMachine
+              public val testStateMachineFactory: TestStateMachineFactory
 
               public val hostNavigator: HostNavigator
 
@@ -1171,20 +1132,15 @@ internal class HostViewControllerCodegenTest {
             @Composable
             @OptIn(InternalCodegenApi::class)
             private fun KhonshuTest(graph: KhonshuTestGraph, navHost: SimpleNavHost) {
-              val stateMachine = remember { graph.testStateMachine }
-              val scope = rememberCoroutineScope()
-              val sendAction: (TestAction) -> Unit = remember(stateMachine, scope) {
-                { scope.launch { stateMachine.dispatch(it) } }
-              }
-              val state = stateMachine.asComposeState()
-              val currentState = state.value
-              if (currentState != null) {
-                Test(
-                  state = currentState,
-                  sendAction = sendAction,
-                  navHost = navHost,
-                )
-              }
+              val stateMachineFactory = remember { graph.testStateMachineFactory }
+              val stateMachine = stateMachineFactory.produceStateMachine()
+              val currentState = stateMachine.state.value
+              val sendAction = stateMachine.dispatchAction
+              Test(
+                state = currentState,
+                sendAction = sendAction,
+                navHost = navHost,
+              )
             }
 
             """.trimIndent()

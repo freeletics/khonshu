@@ -6,7 +6,6 @@ dependencies {
     testImplementation(projects.codegenCompiler)
     testImplementation(projects.codegen)
     testImplementation(projects.navigation)
-    testImplementation(projects.stateMachine)
     testImplementation(libs.androidx.compose.runtime)
     testImplementation(libs.jetbrains.compose.ui.desktop) {
         exclude(group = "org.jetbrains.skiko")

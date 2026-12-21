@@ -46,7 +46,6 @@ limitations under the License.
 ```
 
 [1]: https://freeletics.engineering/2021/01/22/abstraction-text-resource.html
-[2]: https://freeletics.github.io/FlowRedux/dsl/
 [4]: https://freeletics.github.io/khonshu/navigation/get-started/
 [5]: https://github.com/zacsweers/metro
 [6]: https://freeletics.github.io/khonshu/codegen/get-started/

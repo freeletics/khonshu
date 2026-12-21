@@ -1,9 +1,9 @@
 package com.freeletics.sample.newroot
 
-import com.freeletics.khonshu.statemachine.StateMachine
+import com.freeletics.flowredux2.FlowReduxStateMachineFactory
+import com.freeletics.flowredux2.initializeWith
 import dev.zacsweers.metro.Inject
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 object NewRootState
 
@@ -18,18 +18,20 @@ sealed interface NewRootAction {
 }
 
 @Inject
+@OptIn(ExperimentalCoroutinesApi::class)
 class NewRootStateMachine(
     private val navigator: NewRootNavigator,
-) : StateMachine<NewRootState, NewRootAction> {
-    private val _state = MutableStateFlow(NewRootState)
-    override val state: Flow<NewRootState> = _state
+) : FlowReduxStateMachineFactory<NewRootState, NewRootAction>() {
+    init {
+        initializeWith { NewRootState }
 
-    override suspend fun dispatch(action: NewRootAction) {
-        when (action) {
-            NewRootAction.ScreenButtonClicked -> navigator.navigateToScreen()
-            NewRootAction.DialogButtonClicked -> navigator.navigateToDialog()
-            NewRootAction.BottomSheetButtonClicked -> navigator.navigateToBottomSheet()
-            NewRootAction.NavigateToRootButtonClicked -> navigator.navigateToRoot()
+        spec {
+            inState<NewRootState> {
+                onActionEffect<NewRootAction.ScreenButtonClicked> { navigator.navigateToScreen() }
+                onActionEffect<NewRootAction.DialogButtonClicked> { navigator.navigateToDialog() }
+                onActionEffect<NewRootAction.BottomSheetButtonClicked> { navigator.navigateToBottomSheet() }
+                onActionEffect<NewRootAction.NavigateToRootButtonClicked> { navigator.navigateToRoot() }
+            }
         }
     }
 }

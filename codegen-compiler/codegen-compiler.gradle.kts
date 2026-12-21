@@ -25,8 +25,7 @@ dependencies {
     "jvmTestImplementation"(libs.truth)
     "jvmTestImplementation"(libs.kotlin.compile.testing)
     "jvmTestImplementation"(libs.kotlin.compiler)
-    "jvmTestImplementation"(libs.coroutines.core)
-    "jvmTestImplementation"(libs.flowredux)
+    "jvmTestImplementation"(libs.flowredux2)
     // TODO https://github.com/autonomousapps/dependency-analysis-gradle-plugin/issues/972
     "jvmTestImplementation"(projects.codegenCompiler)
 
